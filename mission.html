@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beasiswa & Fasilitas | Explore UNCP</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           PENGATURAN DASAR
+        ========================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f8f5;
+            color: #263b30;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* ==========================================
+           NAVIGASI - SAMA DENGAN BERANDA & PROFIL
+        ========================================== */
+
+        .navbar {
+            width: 100%;
+            min-height: 110px;
+            background: #fff;
+            border-bottom: 1px solid #e8eee9;
+            box-shadow: 0 3px 14px rgba(20, 60, 35, .06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            width: 94%;
+            max-width: 1400px;
+            min-height: 110px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            position: relative;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+        }
+
+        .brand-text h2 {
+            color: #075b3d;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .brand-text h2 span {
+            color: #075b3d;
+        }
+
+        .brand-text p {
+            color: #718078;
+            font-size: 13px;
+            margin-top: 5px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 19px;
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            position: relative;
+            color: #53645b;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 0;
+            white-space: nowrap;
+            transition: color .2s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -11px;
+            height: 4px;
+            border-radius: 5px;
+            background: #f5d64e;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #075b3d;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            color: #075b3d;
+            font-size: 25px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+
+        /* ==========================================
+           HERO
+        ========================================== */
+
+        .hero {
+            min-height: 360px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 45px 4%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(245,249,245,.98) 0%,
+                    rgba(245,249,245,.93) 38%,
+                    rgba(245,249,245,.15) 100%
+                ),
+                url("images/HalamanKampus.png") center 45% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb {
+            margin-bottom: 28px;
+            font-size: 15px;
+            color: #07543e;
+        }
+
+        .breadcrumb a {
+            color: #07543e;
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 4.5vw, 58px);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #07543e;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #d9b500;
+        }
+
+        .hero-line {
+            width: 145px;
+            height: 7px;
+            border-radius: 10px;
+            background: #f2cd00;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: #394c40;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+
+        /* ==========================================
+           KONTEN UTAMA
+        ========================================== */
+
+        .container {
+            width: 92%;
+            max-width: 1450px;
+            margin: 35px auto 60px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .section-box {
+            background: white;
+            border: 1px solid #e3eae3;
+            border-radius: 17px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(20,60,35,.045);
+        }
+
+        .section-title {
+            border-left: 6px solid #f2cd00;
+            padding-left: 14px;
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 {
+            color: #07543e;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .section-intro {
+            margin: 0 0 22px 20px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #65736a;
+        }
+
+
+        /* ==========================================
+           KARTU BEASISWA
+        ========================================== */
+
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .scholarship-card {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            width: 100%;
+            min-height: 170px;
+            border: 1px solid #dce7dc;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .scholarship-card:hover {
+            transform: translateY(-4px);
+            border-color: #08734b;
+            box-shadow: 0 8px 20px rgba(0,70,40,.10);
+        }
+
+        .card-heading {
+            background: #e9f2e8;
+            min-height: 64px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .scholarship-card:nth-child(even) .card-heading {
+            background: #fff5d9;
+        }
+
+        .card-heading h3 {
+            color: #07543e;
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 14px 15px;
+        }
+
+        .card-body p {
+            color: #56665b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .card-link {
+            color: #08734b;
+            font-size: 12px;
+            font-weight: 700;
+            padding-top: 11px;
+            border-top: 1px solid #edf0eb;
+        }
+
+
+        /* ==========================================
+           CATATAN BEASISWA
+        ========================================== */
+
+        .note-box {
+            background: #eaf3e9;
+            border-radius: 11px;
+            padding: 16px 18px;
+            margin-top: 20px;
+            color: #42594a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .note-box strong {
+            color: #07543e;
+        }
+
+
+        /* ==========================================
+           FASILITAS KAMPUS
+        ========================================== */
+
+        .facility-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #edf4ec;
+        }
+
+        .facility-photo {
+            width: 105px;
+            height: 72px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 7px;
+            background: #dce9dc;
+        }
+
+        .facility-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-photo.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #54725e;
+            font-size: 11px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .facility-info h3 {
+            color: #07543e;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .facility-info p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #5d6b62;
+        }
+
+
+        /* ==========================================
+           CTA
+        ========================================== */
+
+        .cta-box {
+            background: #07543e;
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background: #f2cd00;
+            border-radius: 50%;
+            right: -75px;
+            bottom: -110px;
+            opacity: .9;
+        }
+
+        .cta-box h2 {
+            font-size: 22px;
+            line-height: 1.35;
+            margin-bottom: 12px;
+            max-width: 340px;
+        }
+
+        .cta-box p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e4eee7;
+            margin-bottom: 18px;
+            max-width: 370px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #f2cd00;
+            color: #173b29;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* ==========================================
+           LANGKAH BEASISWA
+        ========================================== */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .step-card {
+            background: #edf4ec;
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .step-card:nth-child(even) {
+            background: #fff6df;
+        }
+
+        .step-number {
+            width: 37px;
+            height: 37px;
+            margin: 0 auto 13px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: #08734b;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            font-size: 14px;
+            color: #07543e;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #58685e;
+        }
+
+
+        /* ==========================================
+           MODAL PERSYARATAN
+        ========================================== */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,.58);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            animation: modalShow .2s ease;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 30px;
+            color: #68766d;
+            cursor: pointer;
+        }
+
+        .modal-label {
+            display: inline-block;
+            background: #eaf3e9;
+            color: #08734b;
+            padding: 7px 11px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .modal-content h2 {
+            color: #07543e;
+            font-size: 25px;
+            line-height: 1.35;
+            margin: 0 30px 12px 0;
+        }
+
+        .modal-content .description {
+            color: #5e6b62;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .modal-content h3 {
+            font-size: 15px;
+            color: #07543e;
+            margin: 20px 0 8px;
+        }
+
+        .modal-content ul {
+            padding-left: 21px;
+        }
+
+        .modal-content li {
+            color: #58675d;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 5px;
+        }
+
+        .modal-warning {
+            background: #fff5dc;
+            color: #685629;
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-button {
+            display: inline-block;
+            background: #08734b;
+            color: white;
+            padding: 12px 17px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .modal-button.secondary {
+            background: #edf3ed;
+            color: #07543e;
+        }
+
+
+        /* ==========================================
+           FOOTER DAN MEDIA SOSIAL
+        ========================================== */
+
+        .footer {
+            background: #06452f;
+            color: #fff;
+            padding: 35px 5% 25px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-brand {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .footer-brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .footer-brand div {
+            text-align: left;
+        }
+
+        .footer-brand h3 {
+            color: #fff;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .footer-brand p {
+            color: #dce9df;
+            font-size: 12px;
+        }
+
+        .footer-description {
+            color: #e4eee7;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 50%;
+            font-size: 18px;
+            transition: .25s ease;
+        }
+
+        .social-links a:hover {
+            background: #f5d64e;
+            color: #06452f;
+            transform: translateY(-4px);
+        }
+
+        .copyright {
+            color: #c9d9ce;
+            font-size: 12px;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 17px;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE NAVIGASI DAN KONTEN
+        ========================================== */
+
+        @media (max-width: 1200px) and (min-width: 901px) {
+
+            .nav-container {
+                gap: 16px;
+            }
+
+            .brand img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .brand-text h2 {
+                font-size: 23px;
+            }
+
+            .brand-text p {
+                font-size: 11px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+
+
+        @media (max-width: 900px) {
+
+            .navbar {
+                min-height: 85px;
+            }
+
+            .nav-container {
+                min-height: 85px;
+                gap: 12px;
+            }
+
+            .brand img {
+                width: 62px;
+                height: 62px;
+            }
+
+            .brand-text h2 {
+                font-size: 23px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 0;
+                padding: 10px 14px 16px;
+                background: #fff;
+                border: 1px solid #e8eee9;
+                border-top: 0;
+                border-radius: 0 0 12px 12px;
+                box-shadow: 0 12px 20px rgba(20, 60, 35, .10);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: flex;
+                width: 100%;
+                padding: 12px 13px;
+                font-size: 14px;
+                border-radius: 7px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #075b3d;
+                background: #edf5ef;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar,
+            .nav-container {
+                min-height: 76px;
+            }
+
+            .nav-container {
+                width: 94%;
+            }
+
+            .brand img {
+                width: 54px;
+                height: 54px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 10px;
+            }
+
+            .hero {
+                min-height: 300px;
+                padding: 30px 5%;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section-box {
+                padding: 19px 15px;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+
+            .scholarship-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facility-photo {
+                width: 90px;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            .footer {
+                padding: 30px 5% 20px;
+            }
+
+            .footer-brand img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .footer-brand h3 {
+                font-size: 20px;
+            }
+
+            .footer-description {
+                font-size: 12px;
+            }
+        }
+
+
+        @media (max-width: 430px) {
+
+            .scholarship-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .brand-text h2 {
+                font-size: 19px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .modal-content {
+                padding: 24px 18px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         NAVIGASI
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+
+                <img src="images/Logo.png" alt="Logo UNCP">
+
+                <div class="brand-text">
+                    <h2><span>UNCP</span></h2>
+                    <p>PMB Universitas Cokroaminoto Palopo</p>
+                </div>
+
+            </a>
+
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-controls="navLinks"
+                aria-expanded="false">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html">Beranda</a>
+
+                <a href="about.html">Profil UNCP</a>
+
+                <a href="couse.html">Fakultas & Prodi</a>
+
+                <a href="blog.html">Jalur Pendaftaran</a>
+
+                <a href="future.html">Jadwal & Biaya</a>
+
+                <a href="panduan.html">Panduan</a>
+
+                <a href="mission.html"
+                    class="active"
+                    aria-current="page">
+                    Beasiswa & Fasilitas
+                </a>
+
+                <a href="contact.html">Kontak</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="breadcrumb">
+
+                <a href="EduIndex.html">Beranda</a>
+
+                <span>›</span>
+
+                <strong>Beasiswa & Fasilitas</strong>
+
+            </div>
+
+
+            <h1>Beasiswa <span>& Fasilitas</span></h1>
+
+            <div class="hero-line"></div>
+
+            <p>
+                Temukan berbagai informasi program beasiswa dan
+                fasilitas pendukung perkuliahan untuk menunjang
+                pengalaman akademik mahasiswa Universitas
+                Cokroaminoto Palopo.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         KONTEN UTAMA
+    ========================================== -->
+
+    <main class="container">
+
+        <div class="main-grid">
+
+
+            <!-- KOLOM KIRI -->
+
+            <div>
+
+                <!-- PROGRAM BEASISWA -->
+
+                <section class="section-box">
+
+                    <div class="section-title">
+                        <h2>Program Beasiswa</h2>
+                    </div>
+
+                    <p class="section-intro">
+                        Berikut program beasiswa dan bantuan pendidikan
+                        yang tercantum dalam informasi resmi PMB UNCP.
+                        Klik program untuk melihat informasi lebih lanjut.
+                    </p>
+
+                    <div class="scholarship-grid" id="scholarshipGrid">
+                    </div>
+
+                    <div class="note-box">
+
+                        <strong>Catatan:</strong>
+
+                        Persyaratan, kuota, jadwal, dan mekanisme seleksi
+                        dapat berbeda pada setiap program. Pastikan
+                        informasi terbaru diperiksa melalui sumber resmi
+                        penyelenggara atau pihak UNCP.
+
+                    </div>
+
+                </section>
+
+
+                <!-- LANGKAH MENDAPATKAN BEASISWA -->
+
+                <section class="section-box">
+
+                    <div class="section-title">
+                        <h2>Cara Mendapatkan Beasiswa</h2>
+                    </div>
+
+                    <p class="section-intro">
+                        Perhatikan tahapan umum berikut sebelum mengikuti
+                        program beasiswa.
+                    </p>
+
+                    <div class="steps-grid">
+
+
+                        <div class="step-card">
+
+                            <div class="step-number">1</div>
+
+                            <h3>Pilih Program Beasiswa</h3>
+
+                            <p>
+                                Pelajari program beasiswa yang tersedia
+                                dan tentukan program yang sesuai.
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-card">
+
+                            <div class="step-number">2</div>
+
+                            <h3>Siapkan Dokumen</h3>
+
+                            <p>
+                                Lengkapi dokumen berdasarkan ketentuan
+                                penyelenggara beasiswa.
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-card">
+
+                            <div class="step-number">3</div>
+
+                            <h3>Ikuti Pendaftaran</h3>
+
+                            <p>
+                                Lakukan pendaftaran dan ikuti proses
+                                seleksi sesuai jadwal.
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-card">
+
+                            <div class="step-number">4</div>
+
+                            <h3>Pantau Pengumuman</h3>
+
+                            <p>
+                                Periksa hasil seleksi melalui saluran
+                                informasi resmi.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- KOLOM KANAN -->
+
+            <aside>
+
+
+                <!-- FASILITAS KAMPUS -->
+
+                <section class="section-box">
+
+                    <div class="section-title">
+                        <h2>Fasilitas Kampus</h2>
+                    </div>
+
+                    <p class="section-intro">
+                        Fasilitas pendukung untuk menunjang kegiatan
+                        belajar, penelitian, dan aktivitas mahasiswa.
+                    </p>
+
+
+                    <div class="facility-list">
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Perpustakaan
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Perpustakaan</h3>
+
+                                <p>
+                                    Sarana untuk memperoleh buku,
+                                    referensi, dan sumber belajar.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Laboratorium
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Laboratorium</h3>
+
+                                <p>
+                                    Sarana praktik dan kegiatan
+                                    pembelajaran sesuai bidang studi.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Ruang Kuliah
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Ruang Kuliah</h3>
+
+                                <p>
+                                    Ruang yang digunakan untuk kegiatan
+                                    pembelajaran mahasiswa.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Olahraga
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Sarana Olahraga</h3>
+
+                                <p>
+                                    Fasilitas untuk menunjang kegiatan
+                                    olahraga dan aktivitas mahasiswa.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Masjid
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Masjid Kampus</h3>
+
+                                <p>
+                                    Sarana pendukung kegiatan ibadah
+                                    di lingkungan kampus.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="facility-item">
+
+                            <div class="facility-photo placeholder">
+                                Foto Area Kampus
+                            </div>
+
+                            <div class="facility-info">
+
+                                <h3>Area Kampus</h3>
+
+                                <p>
+                                    Lingkungan kampus untuk menunjang
+                                    aktivitas akademik mahasiswa.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- CTA -->
+
+                <section class="cta-box">
+
+                    <h2>
+                        Raih Kesempatan Pendidikan Bersama UNCP!
+                    </h2>
+
+                    <p>
+                        Kenali program beasiswa yang tersedia dan
+                        persiapkan langkahmu untuk melanjutkan
+                        pendidikan tinggi.
+                    </p>
+
+                    <a href="https://pmb.uncp.ac.id/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cta-button">
+
+                        Kunjungi Portal Resmi
+
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER DAN MEDIA SOSIAL
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/Logo.png" alt="Logo UNCP">
+
+            <div>
+
+                <h3>Explore UNCP</h3>
+
+                <p>Universitas Cokroaminoto Palopo</p>
+
+            </div>
+
+        </div>
+
+
+        <p class="footer-description">
+            Wujudkan masa depanmu bersama Universitas Cokroaminoto Palopo.
+        </p>
+
+
+        <div class="social-links">
+
+
+            <!-- INSTAGRAM -->
+
+            <a href="https://www.instagram.com/pmbuncp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram PMB UNCP">
+
+                <i class="fab fa-instagram"></i>
+
+            </a>
+
+
+            <!-- YOUTUBE -->
+
+            <a href="https://www.youtube.com/@universitascokroaminotopalopo"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube UNCP">
+
+                <i class="fab fa-youtube"></i>
+
+            </a>
+
+
+            <!-- TIKTOK -->
+
+            <a href="https://www.tiktok.com/@pmbuncp"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok PMB UNCP">
+
+                <i class="fab fa-tiktok"></i>
+
+            </a>
+
+
+        </div>
+
+
+        <p class="copyright">
+
+            &copy; 2026 Explore UNCP. Universitas Cokroaminoto Palopo.
+
+            <br>
+
+            Website ini merupakan proyek tugas mahasiswa dan bukan
+            portal resmi pendaftaran UNCP.
+
+        </p>
+
+    </footer>
+
+
+    <!-- ==========================================
+         MODAL INFORMASI BEASISWA
+    ========================================== -->
+
+    <div class="modal" id="scholarshipModal">
+
+        <div class="modal-content">
+
+            <button class="modal-close"
+                id="modalClose"
+                aria-label="Tutup">
+
+                &times;
+
+            </button>
+
+
+            <span class="modal-label">
+                Informasi Program Beasiswa
+            </span>
+
+
+            <h2 id="modalTitle"></h2>
+
+
+            <p class="description" id="modalDescription"></p>
+
+
+            <h3>Persyaratan</h3>
+
+            <div id="modalRequirements"></div>
+
+
+            <h3>Dokumen yang Diperlukan</h3>
+
+            <div id="modalDocuments"></div>
+
+
+            <h3>Mekanisme Pendaftaran</h3>
+
+            <div id="modalProcedure"></div>
+
+
+            <div class="modal-warning" id="modalWarning"></div>
+
+
+            <div class="modal-actions">
+
+                <a href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="modal-button"
+                    id="modalSource">
+
+                    Buka Sumber Resmi
+
+                </a>
+
+
+                <a href="https://pmb.uncp.ac.id/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="modal-button secondary">
+
+                    Portal PMB UNCP
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        /* ==========================================
+           DATA PROGRAM BEASISWA UNCP
+        ========================================== */
+
+        const scholarships = [
+
+            {
+                name: "KIP Kuliah Kemendiktisaintek",
+
+                description:
+                    "Program bantuan pendidikan dari pemerintah bagi calon mahasiswa yang memenuhi ketentuan KIP Kuliah.",
+
+                requirements: [
+                    "Persyaratan mengikuti pedoman resmi KIP Kuliah pada tahun pendaftaran.",
+                    "Calon penerima harus memenuhi kriteria akademik dan ekonomi sesuai ketentuan yang berlaku.",
+                    "Seleksi dan penetapan penerima mengikuti mekanisme pemerintah."
+                ],
+
+                documents: [
+                    "Dokumen identitas calon mahasiswa.",
+                    "Dokumen pendidikan.",
+                    "Dokumen pendukung kondisi ekonomi sesuai pedoman KIP Kuliah."
+                ],
+
+                procedure: [
+                    "Periksa informasi dan ketentuan pada portal resmi KIP Kuliah.",
+                    "Lengkapi pendaftaran sesuai petunjuk.",
+                    "Ikuti proses seleksi dan verifikasi."
+                ],
+
+                warning:
+                    "Persyaratan dan dokumen dapat berubah sesuai pedoman tahun berjalan. Informasi pada portal resmi menjadi acuan utama.",
+
+                source:
+                    "https://kip-kuliah.kemdiktisaintek.go.id/"
+            },
+
+
+            {
+                name: "UNCP Scholarship (USS)",
+
+                description:
+                    "Program beasiswa UNCP yang tercantum dalam daftar program beasiswa pada portal PMB.",
+
+                requirements: [
+                    "Persyaratan khusus belum dirinci pada daftar program beasiswa PMB.",
+                    "Kriteria penerima mengikuti ketentuan resmi UNCP."
+                ],
+
+                documents: [
+                    "Dokumen persyaratan perlu dikonfirmasi kepada pihak UNCP."
+                ],
+
+                procedure: [
+                    "Periksa pengumuman resmi UNCP.",
+                    "Hubungi pihak kampus untuk mendapatkan informasi persyaratan dan mekanisme seleksi."
+                ],
+
+                warning:
+                    "Informasi persyaratan khusus, jadwal, dan kuota perlu dikonfirmasi kepada pihak UNCP.",
+
+                source:
+                    "https://pmb.uncp.ac.id/beasiswa/"
+            },
+
+
+            {
+                name: "Beasiswa Van Deventer-Maas Indonesia",
+
+                description:
+                    "Program beasiswa Van Deventer-Maas Indonesia yang tercantum dalam informasi beasiswa UNCP.",
+
+                requirements: [
+                    "Persyaratan mengikuti ketentuan resmi yayasan.",
+                    "Kriteria penerima dan ketentuan akademik perlu diperiksa pada periode pendaftaran."
+                ],
+
+                documents: [
+                    "Dokumen mengikuti persyaratan resmi penyelenggara."
+                ],
+
+                procedure: [
+                    "Periksa informasi program melalui situs resmi yayasan.",
+                    "Pastikan periode pendaftaran masih dibuka.",
+                    "Ikuti prosedur pendaftaran yang ditetapkan."
+                ],
+
+                warning:
+                    "Pencantuman program pada daftar beasiswa UNCP tidak berarti pendaftaran selalu dibuka. Periksa pengumuman terbaru.",
+
+                source:
+                    "https://www.vandeventermaas.org/"
+            },
+
+
+            {
+                name: "Beasiswa Kalla",
+
+                description:
+                    "Program Beasiswa Kalla yang tercantum dalam daftar beasiswa pada portal PMB UNCP.",
+
+                requirements: [
+                    "Persyaratan mengikuti ketentuan resmi Beasiswa Kalla.",
+                    "Kriteria penerima perlu diperiksa pada periode pendaftaran."
+                ],
+
+                documents: [
+                    "Dokumen mengikuti ketentuan resmi penyelenggara."
+                ],
+
+                procedure: [
+                    "Periksa informasi pada kanal resmi Beasiswa Kalla.",
+                    "Pelajari persyaratan dan jadwal pendaftaran.",
+                    "Ikuti proses seleksi sesuai petunjuk."
+                ],
+
+                warning:
+                    "Persyaratan terperinci dan jadwal program harus merujuk pada pengumuman resmi penyelenggara.",
+
+                source:
+                    "https://pmb.uncp.ac.id/beasiswa/"
+            },
+
+
+            {
+                name: "Beasiswa Pemerintah Daerah",
+
+                description:
+                    "Program bantuan pendidikan dari pemerintah daerah yang tercantum dalam informasi beasiswa UNCP.",
+
+                requirements: [
+                    "Persyaratan mengikuti kebijakan pemerintah daerah penyelenggara.",
+                    "Kriteria wilayah, penerima, dan ketentuan lainnya mengikuti pengumuman program."
+                ],
+
+                documents: [
+                    "Dokumen mengikuti ketentuan pemerintah daerah yang menyelenggarakan program."
+                ],
+
+                procedure: [
+                    "Periksa pengumuman pemerintah daerah.",
+                    "Pelajari persyaratan dan jadwal.",
+                    "Ikuti prosedur pendaftaran yang ditentukan."
+                ],
+
+                warning:
+                    "Ketentuan dapat berbeda sesuai pemerintah daerah dan periode program.",
+
+                source:
+                    "https://pmb.uncp.ac.id/beasiswa/"
+            },
+
+
+            {
+                name: "Beasiswa Berani Cerdas Sulawesi Tengah",
+
+                description:
+                    "Program beasiswa Pemerintah Provinsi Sulawesi Tengah yang tercantum dalam informasi beasiswa UNCP.",
+
+                requirements: [
+                    "Persyaratan mengikuti kebijakan resmi program Berani Cerdas.",
+                    "Kriteria wilayah dan penerima mengikuti ketentuan Pemerintah Provinsi Sulawesi Tengah."
+                ],
+
+                documents: [
+                    "Dokumen mengikuti ketentuan resmi program."
+                ],
+
+                procedure: [
+                    "Periksa informasi program melalui kanal resmi pemerintah provinsi.",
+                    "Pelajari ketentuan dan jadwal pendaftaran.",
+                    "Ikuti mekanisme yang ditentukan penyelenggara."
+                ],
+
+                warning:
+                    "Periksa kembali ketentuan periode berjalan pada situs resmi program.",
+
+                source:
+                    "https://berani-cerdas.sultengprov.go.id/"
+            },
+
+
+            {
+                name: "Bantuan Penyelesaian Studi Yayasan YPT Cokroaminoto Palopo",
+
+                description:
+                    "Bantuan penyelesaian studi dari Yayasan Perguruan Tinggi Cokroaminoto Palopo yang tercantum dalam daftar program bantuan pendidikan UNCP.",
+
+                requirements: [
+                    "Kriteria penerima belum dirinci pada daftar program beasiswa PMB.",
+                    "Ketentuan akademik dan mekanisme pengajuan perlu dikonfirmasi kepada pihak yayasan atau UNCP."
+                ],
+
+                documents: [
+                    "Dokumen persyaratan perlu dikonfirmasi kepada pihak UNCP."
+                ],
+
+                procedure: [
+                    "Hubungi pihak UNCP atau yayasan.",
+                    "Tanyakan kriteria penerima dan mekanisme pengajuan.",
+                    "Lengkapi dokumen berdasarkan ketentuan resmi."
+                ],
+
+                warning:
+                    "Bantuan ini tidak otomatis diberikan kepada seluruh mahasiswa tingkat akhir.",
+
+                source:
+                    "https://pmb.uncp.ac.id/beasiswa/"
+            },
+
+
+            {
+                name: "Bantuan Pembayaran UKT 1 Semester",
+
+                description:
+                    "Bantuan pembayaran UKT selama satu semester yang tercantum dalam daftar program bantuan pendidikan PMB UNCP.",
+
+                requirements: [
+                    "Kriteria penerima belum dirinci pada daftar program beasiswa PMB.",
+                    "Ketentuan pengajuan perlu dikonfirmasi kepada pihak UNCP."
+                ],
+
+                documents: [
+                    "Dokumen persyaratan perlu dikonfirmasi kepada pihak UNCP."
+                ],
+
+                procedure: [
+                    "Hubungi pihak UNCP atau bagian kemahasiswaan.",
+                    "Tanyakan jadwal, kriteria penerima, dan mekanisme pengajuan.",
+                    "Ikuti prosedur yang ditetapkan."
+                ],
+
+                warning:
+                    "Informasi mengenai periode dan ketentuan bantuan perlu dikonfirmasi kepada pihak kampus.",
+
+                source:
+                    "https://pmb.uncp.ac.id/beasiswa/"
+            }
+
+        ];
+
+
+        /* ==========================================
+           MEMBUAT KARTU BEASISWA
+        ========================================== */
+
+        const scholarshipGrid =
+            document.getElementById("scholarshipGrid");
+
+        scholarships.forEach((item, index) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "scholarship-card";
+
+            const heading = document.createElement("div");
+
+            heading.className = "card-heading";
+
+            const title = document.createElement("h3");
+
+            title.textContent = item.name;
+
+            heading.appendChild(title);
+
+
+            const body = document.createElement("div");
+
+            body.className = "card-body";
+
+
+            const description = document.createElement("p");
+
+            description.textContent = item.description;
+
+
+            const link = document.createElement("span");
+
+            link.className = "card-link";
+
+            link.textContent = "Lihat persyaratan →";
+
+
+            body.appendChild(description);
+
+            body.appendChild(link);
+
+
+            card.appendChild(heading);
+
+            card.appendChild(body);
+
+
+            card.addEventListener("click", () => {
+
+                openScholarshipModal(index);
+
+            });
+
+
+            scholarshipGrid.appendChild(card);
+
+        });
+
+
+        /* ==========================================
+           FUNGSI MODAL
+        ========================================== */
+
+        const modal =
+            document.getElementById("scholarshipModal");
+
+
+        function createList(containerId, items) {
+
+            const container =
+                document.getElementById(containerId);
+
+            container.replaceChildren();
+
+            const ul = document.createElement("ul");
+
+
+            items.forEach(text => {
+
+                const li = document.createElement("li");
+
+                li.textContent = text;
+
+                ul.appendChild(li);
+
+            });
+
+
+            container.appendChild(ul);
+
+        }
+
+
+        function openScholarshipModal(index) {
+
+            const item = scholarships[index];
+
+
+            document.getElementById("modalTitle")
+                .textContent = item.name;
+
+
+            document.getElementById("modalDescription")
+                .textContent = item.description;
+
+
+            createList(
+                "modalRequirements",
+                item.requirements
+            );
+
+
+            createList(
+                "modalDocuments",
+                item.documents
+            );
+
+
+            createList(
+                "modalProcedure",
+                item.procedure
+            );
+
+
+            document.getElementById("modalWarning")
+                .textContent = item.warning;
+
+
+            document.getElementById("modalSource")
+                .href = item.source;
+
+
+            modal.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeScholarshipModal() {
+
+            modal.classList.remove("show");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        document.getElementById("modalClose")
+            .addEventListener("click", closeScholarshipModal);
+
+
+        modal.addEventListener("click", function(event) {
+
+            if (event.target === modal) {
+
+                closeScholarshipModal();
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function(event) {
+
+            if (
+                event.key === "Escape" &&
+                modal.classList.contains("show")
+            ) {
+
+                closeScholarshipModal();
+
+            }
+
+        });
+
+
+        /* ==========================================
+           MENU RESPONSIVE
+        ========================================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        // Buka dan tutup menu hamburger
+
+        menuToggle.addEventListener("click", function() {
+
+            const isOpen =
+                navLinks.classList.toggle("active");
+
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Tutup menu navigasi"
+                    : "Buka menu navigasi"
+            );
+
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+
+        // Tutup menu setelah tautan navigasi dipilih
+
+        navLinks.querySelectorAll("a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("active");
+
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Buka menu navigasi"
+                );
+
+
+                menuToggle.innerHTML =
+                    '<i class="fas fa-bars"></i>';
+
+            });
+
+        });
+
+
+        // Tutup menu ketika klik di luar navigasi
+
+        document.addEventListener("click", function(event) {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                navLinks.classList.remove("active");
+
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Buka menu navigasi"
+                );
+
+
+                menuToggle.innerHTML =
+                    '<i class="fas fa-bars"></i>';
+
+            }
+
+        });
+
+
+        // Tutup menu dengan tombol Escape
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                navLinks.classList.remove("active");
+
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Buka menu navigasi"
+                );
+
+
+                menuToggle.innerHTML =
+                    '<i class="fas fa-bars"></i>';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

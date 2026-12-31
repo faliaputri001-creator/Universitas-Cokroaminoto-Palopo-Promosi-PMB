@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jalur Pendaftaran | Explore UNCP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --green: #07543d;
+    --green-dark: #03432f;
+    --green-light: #e8f3ed;
+    --yellow: #ffd21c;
+    --cream: #fbf8ed;
+    --sage: #dcebe1;
+    --blue: #e5f1f8;
+    --text: #26332d;
+    --muted: #68766e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9f6;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =====================================
+   NAVBAR - DISESUAIKAN DENGAN BERANDA
+===================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid #E8EEE9;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.045);
+    backdrop-filter: blur(12px);
+}
+
+.nav-container {
+    width: 94%;
+    max-width: 1400px;
+    min-height: 110px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    text-decoration: none;
+    padding-right: 0;
+    border-right: none;
+}
+
+.brand img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-text h2 {
+    color: #075B3D;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.brand-text p {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    list-style: none;
+}
+
+.nav-links ul li a {
+    position: relative;
+    display: inline-block;
+    color: #53645B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0;
+    border-radius: 0;
+    transition: .3s ease;
+}
+
+.nav-links ul li a:hover,
+.nav-links ul li a.active {
+    color: #075B3D;
+    background: transparent;
+}
+
+.nav-links ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -11px;
+    width: 0;
+    height: 4px;
+    background: #F5D64E;
+    border-radius: 10px;
+    transition: width .3s ease;
+}
+
+.nav-links ul li a:hover::after,
+.nav-links ul li a.active::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    background: #075B3D;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+    min-height: 360px;
+    padding: 55px 6%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(247,249,246,.98) 0%,
+            rgba(247,249,246,.92) 45%,
+            rgba(247,249,246,.15) 100%
+        ),
+        url("images/Halamankampus.png") center 45% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.breadcrumb a {
+    color: inherit;
+}
+
+.hero h1 {
+    color: var(--green);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #e8b900;
+}
+
+.hero p {
+    font-size: 16px;
+    max-width: 570px;
+    color: #34443b;
+}
+
+.hero-line {
+    width: 120px;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* KONTEN UTAMA */
+
+.section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-heading .eyebrow {
+    display: inline-block;
+    color: var(--green);
+    background: var(--sage);
+    padding: 6px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* INFORMASI */
+
+.info-strip {
+    background: var(--green);
+    color: white;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.info-strip i {
+    font-size: 30px;
+    color: var(--yellow);
+    flex-shrink: 0;
+}
+
+.info-strip p {
+    font-size: 13px;
+    color: #edf5ef;
+}
+
+.info-strip strong {
+    color: white;
+}
+
+/* KELOMPOK JALUR */
+
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 35px 0 20px;
+}
+
+.group-title .group-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--green);
+    background: var(--sage);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.group-title h3 {
+    color: var(--green);
+    font-size: 21px;
+}
+
+.group-title p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.route-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* KARTU JALUR */
+
+.route-card {
+    background: white;
+    border: 1px solid #e3e9e4;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.045);
+    transition: .25s;
+    min-width: 0;
+}
+
+.route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+}
+
+.route-top {
+    padding: 20px 22px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.route-icon {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--green-light);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.route-card.test .route-icon {
+    background: var(--blue);
+    color: #167a9e;
+}
+
+.route-card h4 {
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.route-card.test h4 {
+    color: #176d89;
+}
+
+.route-top p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.route-label {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.route-card.test .route-label {
+    background: var(--blue);
+    color: #176d89;
+}
+
+.route-bottom {
+    padding: 13px 22px 18px;
+    border-top: 1px solid #edf0ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.route-bottom span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.detail-btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.detail-btn:hover {
+    background: var(--green-dark);
+}
+
+.detail-panel {
+    display: none;
+    background: #f4f8f4;
+    padding: 20px 22px;
+    border-top: 1px solid #dce8df;
+}
+
+.detail-panel.show {
+    display: block;
+}
+
+.detail-panel h5 {
+    color: var(--green);
+    font-size: 14px;
+    margin: 13px 0 6px;
+}
+
+.detail-panel h5:first-child {
+    margin-top: 0;
+}
+
+.detail-panel p,
+.detail-panel li {
+    color: #536159;
+    font-size: 12px;
+}
+
+.detail-panel ul {
+    padding-left: 20px;
+}
+
+.detail-panel li {
+    margin-bottom: 5px;
+}
+
+.detail-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fff5d2;
+    color: #765c00 !important;
+}
+
+/* UTBK DAN TES BERDAMPINGAN */
+
+.final-route-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.test-column {
+    min-width: 0;
+}
+
+.test-column .group-title {
+    margin: 0 0 20px;
+}
+
+/* PERSYARATAN KHUSUS */
+
+.requirement-box {
+    margin-top: 45px;
+    padding: 28px;
+    background: var(--cream);
+    border: 1px solid #eee7cc;
+    border-radius: 18px;
+}
+
+.requirement-box h3 {
+    color: var(--green);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.requirement-box > p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.requirement-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.requirement-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.requirement-item i {
+    color: var(--green);
+    margin-top: 3px;
+}
+
+.requirement-item p {
+    font-size: 12px;
+    color: #536159;
+}
+
+/* PERSYARATAN KHUSUS PROGRAM STUDI */
+
+.special-box {
+    margin-top: 25px;
+    padding: 22px;
+    background: var(--blue);
+    border-radius: 15px;
+    border-left: 5px solid #4ba3c3;
+}
+
+.special-box h3 {
+    color: #176d89;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.special-box p,
+.special-box li {
+    font-size: 12px;
+    color: #435b65;
+}
+
+.special-box ul {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+/* TAHAPAN PENDAFTARAN */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.step-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5ebe6;
+    border-radius: 14px;
+}
+
+.step-number {
+    width: 35px;
+    height: 35px;
+    background: var(--yellow);
+    color: var(--green-dark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.step-card h4 {
+    color: var(--green);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* KONTAK */
+
+.contact-box {
+    margin-top: 45px;
+    padding: 25px;
+    background: var(--sage);
+    border-radius: 17px;
+}
+
+.contact-box h3 {
+    color: var(--green);
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.contact-item i {
+    color: var(--green);
+    font-size: 20px;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--green-dark);
+    font-size: 12px;
+}
+
+.contact-item span {
+    display: block;
+    font-size: 11px;
+    color: #536159;
+}
+
+/* CTA */
+
+.cta {
+    max-width: 1250px;
+    margin: 0 auto 55px;
+    padding: 28px 35px;
+    border-radius: 18px;
+    background: linear-gradient(105deg, #07543d, #13845d);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    bottom: -95px;
+    background: var(--yellow);
+    transform: rotate(35deg);
+}
+
+.cta h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.cta p {
+    color: #e1eee7;
+    font-size: 12px;
+}
+
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 30px;
+    background: white;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.cta-btn.yellow {
+    background: var(--yellow);
+    color: #18241d;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+}
+
+.source-note {
+    max-width: 1250px;
+    margin: -30px auto 40px;
+    padding: 0 25px;
+    color: #879189;
+    font-size: 10px;
+}
+
+.source-note a {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+/* =====================================
+   RESPONSIVE NAVBAR
+===================================== */
+
+@media (max-width: 1200px) and (min-width: 901px) {
+    .nav-container {
+        width: 96%;
+        gap: 15px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand img {
+        width: 59px;
+        height: 59px;
+    }
+
+    .brand-text h2 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+    }
+
+    .nav-links ul {
+        gap: 12px;
+    }
+
+    .nav-links ul li a {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-container {
+        min-height: 85px;
+    }
+
+    .brand img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .brand-text h2 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        padding: 16px 5% 22px;
+        background: #fff;
+        border-top: 1px solid #E8EEE9;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: block;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .nav-links ul li a {
+        display: block;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .nav-links ul li a::after {
+        display: none;
+    }
+
+    .nav-links ul li a:hover,
+    .nav-links ul li a.active {
+        padding-left: 18px;
+        background: #DDECE2;
+        border-radius: 7px;
+    }
+
+    .final-route-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cta {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .route-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-route-row {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-container {
+        width: 90%;
+        min-height: 76px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand img {
+        width: 49px;
+        height: 49px;
+    }
+
+    .brand-text h2 {
+        font-size: 18px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .nav-links {
+        top: 76px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-text h2 {
+        font-size: 16px;
+    }
+
+    .brand-text p {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 320px;
+        padding: 40px 22px;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(247,249,246,.97),
+                rgba(247,249,246,.78)
+            ),
+            url("images/Halamankampus.png") center / cover no-repeat;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .section {
+        padding: 38px 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .info-strip {
+        padding: 17px;
+    }
+
+    .info-strip i {
+        font-size: 24px;
+    }
+
+    .info-strip p {
+        font-size: 11px;
+    }
+
+    .group-title h3 {
+        font-size: 17px;
+    }
+
+    .route-top {
+        padding: 16px;
+    }
+
+    .route-card h4 {
+        font-size: 15px;
+    }
+
+    .route-bottom {
+        padding: 12px 16px;
+    }
+
+    .requirement-box {
+        padding: 19px;
+    }
+
+    .requirement-list,
+    .steps,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta {
+        margin: 0 15px 40px;
+        padding: 23px 19px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cta h2 {
+        font-size: 19px;
+    }
+
+    .cta-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .cta-btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .source-note {
+        margin-top: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="EduIndex.html" class="brand">
+            <img src="images/Logo.png" alt="Logo UNCP">
+
+            <div class="brand-text">
+                <h2><span>UNCP</span></h2>
+                <p>PMB Universitas Cokroaminoto Palopo</p>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <ul>
+                <li>
+                    <a href="index.html">Beranda</a>
+                </li>
+
+                <li>
+                    <a href="about.html">Profil UNCP</a>
+                </li>
+
+                <li>
+                    <a href="couse.html">Fakultas &amp; Prodi</a>
+                </li>
+
+                <li>
+                    <a href="blog.html">Jalur Pendaftaran</a>
+                </li>
+
+                <li>
+                    <a href="future.html">Jadwal &amp; Biaya</a>
+                </li>
+
+                <li>
+                    <a href="panduan.html">Panduan</a>
+                </li>
+
+                <li>
+                    <a href="mission.html">Beasiswa &amp; Fasilitas</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Kontak</a>
+                </li>
+            </ul>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            type="button">
+            <i class="fas fa-bars"></i>
+        </button>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            <i class="fas fa-house"></i>
+            <a href="index.html">Beranda</a>
+            <i class="fas fa-chevron-right"></i>
+            <strong>Jalur Pendaftaran</strong>
+        </div>
+
+        <h1>Jalur <span>Pendaftaran</span></h1>
+
+        <p>
+            Temukan jalur seleksi penerimaan mahasiswa baru Universitas
+            Cokroaminoto Palopo yang sesuai dengan nilai akademik,
+            prestasi, dan kemampuanmu.
+        </p>
+
+        <div class="hero-line"></div>
+    </div>
+</section>
+
+<!-- KONTEN JALUR PENDAFTARAN -->
+
+<main class="section">
+
+    <div class="section-heading">
+        <span class="eyebrow">INFORMASI PENERIMAAN MAHASISWA BARU</span>
+        <h2>Pilih Jalur Seleksi yang Sesuai</h2>
+        <p>
+            UNCP menyediakan jalur seleksi tanpa tes dan jalur seleksi tes.
+            Pelajari persyaratan setiap jalur sebelum melakukan pendaftaran.
+        </p>
+    </div>
+
+    <div class="info-strip">
+        <i class="fas fa-circle-info"></i>
+        <p>
+            <strong>Perhatikan informasi berikut:</strong><br>
+            Setiap jalur memiliki persyaratan dan dokumen yang berbeda.
+            Pastikan kamu membaca ketentuan jalur yang dipilih dan
+            memeriksa informasi terbaru pada portal resmi PMB UNCP.
+        </p>
+    </div>
+
+    <!-- JALUR SELEKSI NON TES -->
+
+    <div class="group-title">
+        <div class="group-icon">
+            <i class="fas fa-file-circle-check"></i>
+        </div>
+        <div>
+            <h3>Jalur Seleksi Non Tes</h3>
+            <p>
+                Seleksi berdasarkan nilai rapor, ijazah, prestasi,
+                atau hasil UTBK.
+            </p>
+        </div>
+    </div>
+
+    <div class="route-grid">
+
+        <!-- SPMB RAPOR -->
+
+        <article class="route-card">
+            <div class="route-top">
+                <div class="route-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                    <h4>SPMB-Rapor</h4>
+                    <p>
+                        Jalur seleksi berdasarkan nilai rata-rata rapor
+                        kelas X dan kelas XI.
+                    </p>
+                    <span class="route-label">Seleksi Non Tes</span>
+                </div>
+            </div>
+
+            <div class="route-bottom">
+                <span><i class="fas fa-file-lines"></i> Persyaratan dan dokumen</span>
+                <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('rapor', this)">
+                    Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="detail-panel" id="rapor">
+                <h5>Syarat Peserta</h5>
+                <ul>
+                    <li>Siswa SMA/SMK/MA kelas XII.</li>
+                    <li>Nilai rata-rata rapor aspek pengetahuan minimal 8,5 atau 85.</li>
+                </ul>
+
+                <h5>Dokumen yang Disiapkan</h5>
+                <ul>
+                    <li>Fotokopi atau scan nilai rapor semester 2, 3, dan 4, masing-masing 1 rangkap.</li>
+                </ul>
+
+                <h5>Gelombang Pendaftaran</h5>
+                <p>Gelombang 1, 2, 3, 4, dan 5.</p>
+            </div>
+        </article>
+
+        <!-- SPMB MITRA -->
+
+        <article class="route-card">
+            <div class="route-top">
+                <div class="route-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div>
+                    <h4>SPMB-Mitra</h4>
+                    <p>
+                        Jalur penerimaan mahasiswa baru melalui
+                        jalur kemitraan.
+                    </p>
+                    <span class="route-label">Seleksi Non Tes</span>
+                </div>
+            </div>
+
+            <div class="route-bottom">
+                <span><i class="fas fa-file-lines"></i> Informasi jalur mitra</span>
+                <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('mitra', this)">
+                    Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="detail-panel" id="mitra">
+                <h5>Informasi Jalur</h5>
+                <p>
+                    Jalur SPMB-Mitra tercantum dalam daftar jalur seleksi
+                    pada portal resmi PMB UNCP.
+                </p>
+
+                <p class="detail-note">
+                    Rincian persyaratan, dokumen, dan ketentuan peserta
+                    jalur mitra perlu dikonfirmasi langsung kepada
+                    Panitia PMB UNCP. Informasi rinci belum dicantumkan
+                    pada halaman rincian jalur seleksi yang menjadi acuan.
+                </p>
+
+                <h5>Konfirmasi Informasi</h5>
+                <p>
+                    Hubungi Admin PMB melalui nomor 0853 9930 5626
+                    atau kunjungi portal resmi PMB UNCP.
+                </p>
+            </div>
+        </article>
+
+        <!-- SPMB SKL / IJAZAH -->
+
+        <article class="route-card">
+            <div class="route-top">
+                <div class="route-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h4>SPMB-SKL/Ijazah</h4>
+                    <p>
+                        Jalur seleksi berdasarkan nilai rata-rata
+                        Surat Keterangan Lulus (SKL) atau ijazah.
+                    </p>
+                    <span class="route-label">Seleksi Non Tes</span>
+                </div>
+            </div>
+
+            <div class="route-bottom">
+                <span><i class="fas fa-file-lines"></i> Persyaratan dan dokumen</span>
+                <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('skl', this)">
+                    Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="detail-panel" id="skl">
+                <h5>Syarat Peserta</h5>
+                <ul>
+                    <li>
+                        Siswa SMA/SMK/MA kelas XII atau alumni SMA/SMK/MA
+                        minimal dua tahun terakhir (2025 dan 2024).
+                    </li>
+                    <li>Nilai rata-rata SKL atau ijazah minimal 70.</li>
+                </ul>
+
+                <h5>Dokumen yang Disiapkan</h5>
+                <ul>
+                    <li>Fotokopi atau scan nilai SKL atau ijazah.</li>
+                </ul>
+
+                <h5>Gelombang Pendaftaran</h5>
+                <p>Gelombang 1, 2, 3, 4, dan 5.</p>
+            </div>
+        </article>
+
+        <!-- SPMB SSO -->
+
+        <article class="route-card">
+            <div class="route-top">
+                <div class="route-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div>
+                    <h4>SPMB-SSO</h4>
+                    <p>
+                        Jalur seleksi berdasarkan prestasi pada bidang
+                        sains, seni, dan olahraga.
+                    </p>
+                    <span class="route-label">Seleksi Non Tes</span>
+                </div>
+            </div>
+
+            <div class="route-bottom">
+                <span><i class="fas fa-file-lines"></i> Persyaratan dan dokumen</span>
+                <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('sso', this)">
+                    Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="detail-panel" id="sso">
+                <h5>Syarat Peserta</h5>
+                <ul>
+                    <li>
+                        Siswa SMA/SMK/MA kelas XII atau alumni SMA/SMK/MA
+                        minimal dua tahun terakhir (2025 dan 2024).
+                    </li>
+                    <li>
+                        Memiliki sertifikat atau piagam prestasi pada
+                        salah satu bidang sains, seni, atau olahraga
+                        minimal tiga tahun terakhir.
+                    </li>
+                    <li>
+                        Prestasi tingkat SMA/SMK/MA se-Kabupaten/Kota/
+                        Provinsi dan Nasional.
+                    </li>
+                </ul>
+
+                <h5>Dokumen yang Disiapkan</h5>
+                <ul>
+                    <li>Fotokopi atau scan sertifikat/piagam prestasi.</li>
+                </ul>
+
+                <h5>Gelombang Pendaftaran</h5>
+                <p>Gelombang 1, 2, 3, 4, dan 5.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- UTBK DAN JALUR TES BERDAMPINGAN -->
+
+    <div class="final-route-row">
+
+        <!-- SPMB UTBK -->
+
+        <article class="route-card">
+            <div class="route-top">
+                <div class="route-icon">
+                    <i class="fas fa-laptop-file"></i>
+                </div>
+                <div>
+                    <h4>SPMB-UTBK</h4>
+                    <p>
+                        Jalur seleksi berdasarkan hasil Ujian Tulis
+                        Berbasis Komputer (UTBK).
+                    </p>
+                    <span class="route-label">Seleksi Non Tes</span>
+                </div>
+            </div>
+
+            <div class="route-bottom">
+                <span><i class="fas fa-file-lines"></i> Persyaratan dan dokumen</span>
+                <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('utbk', this)">
+                    Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="detail-panel" id="utbk">
+                <h5>Syarat Peserta</h5>
+                <ul>
+                    <li>Memiliki sertifikat hasil UTBK.</li>
+                    <li>Skor nilai rata-rata sertifikat UTBK minimal 300.</li>
+                </ul>
+
+                <h5>Dokumen yang Disiapkan</h5>
+                <ul>
+                    <li>Fotokopi atau scan sertifikat nilai UTBK.</li>
+                </ul>
+
+                <h5>Gelombang Pendaftaran</h5>
+                <p>Gelombang 1, 2, 3, 4, dan 5.</p>
+            </div>
+        </article>
+
+        <!-- JALUR SELEKSI TES -->
+
+        <div class="test-column">
+
+            <div class="group-title">
+                <div class="group-icon" style="background:#e5f1f8;color:#176d89;">
+                    <i class="fas fa-computer"></i>
+                </div>
+                <div>
+                    <h3>Jalur Seleksi Tes</h3>
+                    <p>Seleksi melalui tes online menggunakan sistem CAT.</p>
+                </div>
+            </div>
+
+            <article class="route-card test">
+                <div class="route-top">
+                    <div class="route-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div>
+                        <h4>SPMB-CAT</h4>
+                        <p>
+                            Jalur seleksi melalui tes online sehingga
+                            hasil tes dapat diketahui langsung setelah
+                            tes selesai.
+                        </p>
+                        <span class="route-label">Seleksi Tes</span>
+                    </div>
+                </div>
+
+                <div class="route-bottom">
+                    <span><i class="fas fa-file-lines"></i> Persyaratan dan dokumen</span>
+                    <button class="detail-btn" type="button" aria-expanded="false" onclick="toggleDetail('cat', this)">
+                        Lihat Persyaratan <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+
+                <div class="detail-panel" id="cat">
+                    <h5>Syarat Peserta</h5>
+                    <ul>
+                        <li>
+                            Siswa SMA/SMK/MA kelas XII atau alumni
+                            SMA/SMK/MA.
+                        </li>
+                    </ul>
+
+                    <h5>Dokumen yang Disiapkan</h5>
+                    <ul>
+                        <li>Fotokopi nilai rapor kelas XI bagi siswa kelas XII.</li>
+                        <li>Fotokopi atau scan ijazah dan SKHU bagi alumni SMA.</li>
+                    </ul>
+
+                    <h5>Pelaksanaan Tes</h5>
+                    <p>
+                        Tes dilakukan secara online. Waktu tes dapat
+                        dilakukan kapan pun dan di mana pun sesuai
+                        periode pendaftaran.
+                    </p>
+
+                    <h5>Gelombang Pendaftaran</h5>
+                    <p>Gelombang 1, 2, 3, 4, dan 5.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- PERSYARATAN KHUSUS PROGRAM STUDI -->
+
+    <section class="special-box">
+        <h3>
+            <i class="fas fa-notes-medical"></i>
+            Persyaratan Khusus Program Studi
+        </h3>
+
+        <p>
+            Calon mahasiswa yang memilih program studi tertentu wajib
+            memenuhi persyaratan kesehatan sesuai ketentuan program studi.
+        </p>
+
+        <p style="margin-top:12px;">
+            <strong>Surat Keterangan Bebas Buta Warna</strong>
+        </p>
+
+        <p>
+            Calon mahasiswa yang memilih program studi berikut wajib
+            melampirkan Surat Keterangan Tidak Buta Warna dari rumah sakit,
+            puskesmas, atau fasilitas kesehatan yang berwenang:
+        </p>
+
+        <ul>
+            <li>S1 Kimia</li>
+            <li>S1 Biologi</li>
+            <li>S1 Fisika</li>
+        </ul>
+
+        <p style="margin-top:10px;">
+            Dokumen diserahkan pada saat pendaftaran atau paling lambat
+            saat daftar ulang.
+        </p>
+    </section>
+
+    <!-- DOKUMEN UMUM -->
+
+    <section class="requirement-box">
+        <h3>
+            <i class="fas fa-folder-open"></i>
+            Periksa Dokumen Sebelum Mendaftar
+        </h3>
+
+        <p>
+            Persiapkan dokumen sesuai jalur seleksi yang dipilih.
+            Daftar berikut merupakan pengingat dokumen yang disebutkan
+            dalam ketentuan masing-masing jalur, bukan pengganti
+            persyaratan resmi.
+        </p>
+
+        <div class="requirement-list">
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>Nilai rapor semester 2, 3, dan 4 untuk jalur SPMB-Rapor.</p>
+            </div>
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>Nilai SKL atau ijazah untuk jalur SPMB-SKL/Ijazah.</p>
+            </div>
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>Sertifikat atau piagam prestasi untuk jalur SPMB-SSO.</p>
+            </div>
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>Sertifikat hasil UTBK untuk jalur SPMB-UTBK.</p>
+            </div>
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>
+                    Dokumen rapor, ijazah, atau SKHU sesuai status
+                    peserta jalur SPMB-CAT.
+                </p>
+            </div>
+
+            <div class="requirement-item">
+                <i class="fas fa-check-circle"></i>
+                <p>
+                    Dokumen tambahan sesuai jalur dan program studi
+                    yang dipilih.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TAHAPAN PENDAFTARAN -->
+
+    <section style="margin-top:55px;">
+
+        <div class="section-heading">
+            <span class="eyebrow">PANDUAN CALON MAHASISWA</span>
+            <h2>Tahapan Pendaftaran Online</h2>
+            <p>
+                Kenali tahapan pendaftaran sebelum melanjutkan
+                ke portal resmi PMB UNCP.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4>Registrasi Akun</h4>
+                <p>
+                    Akses portal PMB, pilih jalur pendaftaran,
+                    isi data diri, lalu buat username dan password.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4>Isi Formulir</h4>
+                <p>
+                    Login menggunakan akun yang dibuat, lengkapi biodata,
+                    dan unggah dokumen persyaratan.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h4>Pembayaran</h4>
+                <p>
+                    Lakukan pembayaran biaya pendaftaran sebesar Rp100.000
+                    sesuai petunjuk dan lakukan konfirmasi pembayaran.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h4>Cetak Kartu Pendaftaran</h4>
+                <p>
+                    Setelah pembayaran terverifikasi, login kembali
+                    dan unduh kartu pendaftaran peserta.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h4>Pengumuman Hasil Seleksi</h4>
+                <p>
+                    Periksa hasil seleksi melalui akun PMB sesuai jadwal
+                    yang ditetapkan.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <h4>Daftar Ulang</h4>
+                <p>
+                    Peserta yang dinyatakan lulus melanjutkan pembayaran
+                    biaya pendidikan dan melengkapi persyaratan daftar ulang.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PENDAFTARAN OFFLINE -->
+
+    <section class="requirement-box" style="margin-top:45px;">
+        <h3>
+            <i class="fas fa-building"></i>
+            Pendaftaran Secara Offline
+        </h3>
+
+        <p>
+            Calon mahasiswa juga dapat melakukan pendaftaran secara
+            langsung di Ruang PMB Kampus I Universitas Cokroaminoto Palopo.
+        </p>
+
+        <ol style="padding-left:22px;color:#536159;font-size:13px;">
+            <li>
+                Datang langsung ke Kantor Unit PMB Universitas
+                Cokroaminoto Palopo (Kampus I).
+            </li>
+            <li>Mengambil dan mengisi formulir pendaftaran.</li>
+            <li>Menyerahkan berkas persyaratan kepada Panitia PMB.</li>
+            <li>
+                Melakukan pembayaran biaya pendaftaran melalui
+                loket atau bank yang ditentukan.
+            </li>
+            <li>Panitia melakukan verifikasi berkas dan pembayaran.</li>
+            <li>Menerima kartu peserta pendaftaran.</li>
+            <li>
+                Mengikuti proses seleksi sesuai jadwal yang telah ditetapkan.
+            </li>
+            <li>
+                Melihat pengumuman hasil seleksi di Kantor Unit PMB
+                atau melalui website PMB.
+            </li>
+            <li>
+                Melakukan pembayaran biaya pendidikan bagi peserta
+                yang dinyatakan lulus.
+            </li>
+            <li>
+                Melengkapi proses daftar ulang dan registrasi
+                sebagai mahasiswa baru.
+            </li>
+        </ol>
+    </section>
+
+    <!-- KONTAK -->
+
+    <section class="contact-box">
+        <h3>Butuh Informasi Lebih Lanjut?</h3>
+
+        <div class="contact-grid">
+
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <strong>Admin PMB</strong>
+                    <span>0853 9930 5626</span>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-phone-volume"></i>
+                <div>
+                    <strong>Telepon</strong>
+                    <span>0471 325 055</span>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                    <strong>Lokasi Pendaftaran</strong>
+                    <span>
+                        Ruang PMB Kampus I, Jl. Latamacelling No.19, Palopo
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- CTA BAGIAN BAWAH -->
+
+<section class="cta">
+    <div>
+        <h2>Siap Menjadi Bagian dari UNCP?</h2>
+        <p>
+            Tentukan jalur seleksimu dan lanjutkan proses pendaftaran
+            melalui portal resmi PMB Universitas Cokroaminoto Palopo.
+        </p>
+    </div>
+
+    <div class="cta-actions">
+        <a
+            href="https://pmb.uncp.ac.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn yellow"
+        >
+            <i class="fas fa-arrow-up-right-from-square"></i>
+            Daftar melalui Portal PMB
+        </a>
+    </div>
+</section>
+
+<div class="source-note">
+    Informasi jalur seleksi dan tahapan pendaftaran merujuk pada
+    <a
+        href="https://pmb.uncp.ac.id/jalur-seleksi-pendaftaran/"
+        target="_blank"
+        rel="noopener noreferrer"
+    >halaman Jalur Seleksi PMB UNCP</a>
+    dan
+    <a
+        href="https://pmb.uncp.ac.id/tahapan-pendaftaran/"
+        target="_blank"
+        rel="noopener noreferrer"
+    >halaman Tahapan Pendaftaran PMB UNCP</a>.
+    Periksa kembali ketentuan terbaru sebelum mendaftar.
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* MENU AKTIF OTOMATIS */
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const navItems = document.querySelectorAll(".nav-links a");
+
+    navItems.forEach(function (link) {
+        const linkPage = link.getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    /* MENU NAVIGASI MOBILE */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const menuIcon = menuToggle.querySelector("i");
+
+    function closeMenu() {
+        navLinks.classList.remove("active");
+        menuIcon.classList.remove("fa-xmark");
+        menuIcon.classList.add("fa-bars");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+    }
+
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("active");
+
+        if (isOpen) {
+            menuIcon.classList.remove("fa-bars");
+            menuIcon.classList.add("fa-xmark");
+            menuToggle.setAttribute("aria-expanded", "true");
+            menuToggle.setAttribute("aria-label", "Tutup menu navigasi");
+        } else {
+            closeMenu();
+        }
+    });
+
+    /* TUTUP MENU SETELAH TAUTAN DIPILIH */
+
+    navItems.forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+    });
+
+    /* TUTUP MENU JIKA KLIK DI LUAR NAVIGASI */
+
+    document.addEventListener("click", function (event) {
+        const clickedInsideMenu = navLinks.contains(event.target);
+        const clickedToggle = menuToggle.contains(event.target);
+
+        if (!clickedInsideMenu && !clickedToggle) {
+            closeMenu();
+        }
+    });
+
+});
+
+/* DETAIL PERSYARATAN JALUR */
+
+function toggleDetail(id, button) {
+    const panel = document.getElementById(id);
+
+    if (!panel) return;
+
+    const isOpen = panel.classList.contains("show");
+
+    // Tutup semua panel yang sedang terbuka
+    document.querySelectorAll(".detail-panel").forEach(function (item) {
+        item.classList.remove("show");
+    });
+
+    // Kembalikan semua tombol ke tampilan awal
+    document.querySelectorAll(".detail-btn").forEach(function (item) {
+        item.innerHTML =
+            'Lihat Persyaratan <i class="fas fa-chevron-down"></i>';
+        item.setAttribute("aria-expanded", "false");
+    });
+
+    // Buka panel yang dipilih
+    if (!isOpen) {
+        panel.classList.add("show");
+
+        button.innerHTML =
+            'Tutup Persyaratan <i class="fas fa-chevron-up"></i>';
+
+        button.setAttribute("aria-expanded", "true");
+    }
+}
+</script>
+
+</body>
+</html>

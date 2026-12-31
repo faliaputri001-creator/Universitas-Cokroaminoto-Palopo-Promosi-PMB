@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore UNCP - Informasi Universitas Cokroaminoto Palopo dan Penerimaan Mahasiswa Baru.">
+
+    <title>Explore UNCP | Universitas Cokroaminoto Palopo</title>
+
+    <link rel="stylesheet" href="eduStyle.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- POPUP PROMOSI PMB -->
+    <div id="pmbPopup" class="popup-overlay">
+
+    <div class="popup-container">
+
+        <button
+            type="button"
+            class="popup-close"
+            onclick="document.getElementById('pmbPopup').remove()">
+
+            &times;
+
+        </button>
+
+        <img
+            src="images/popup.png"
+            alt="Promosi PMB UNCP"
+            class="popup-image">
+
+    </div>
+</div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+
+                <img src="images/Logo.png" alt="Logo UNCP">
+
+                <div class="brand-text">
+                    <h2>UNCP</h2>
+                    <p>PMB Universitas Cokroaminoto Palopo</p>
+                </div>
+
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <ul>
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li><a href="about.html">Profil UNCP</a></li>
+                    <li><a href="couse.html">Fakultas & Prodi</a></li>
+                    <li><a href="blog.html">Jalur Pendaftaran</a></li>
+                    <li><a href="future.html">Jadwal & Biaya</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="mission.html">Beasiswa & Fasilitas</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                </ul>
+
+            </nav>
+
+            <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="beranda">
+
+            <div class="hero-image">
+
+                <img src="images/Halamankampus.png"
+                    alt="Kampus Universitas Cokroaminoto Palopo">
+
+            </div>
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        <i class="fas fa-graduation-cap"></i>
+                        Penerimaan Mahasiswa Baru Universitas Cokroaminoto Palopo
+                    </div>
+
+                    <h1>
+                        Masa Depanmu
+                        <br>
+                        Dimulai di <span>Sini!</span>
+                    </h1>
+
+                    <h2 class="hero-subtitle">
+                        Wujudkan cita-cita dan raih masa depan gemilang
+                        bersama Universitas Cokroaminoto Palopo.
+                    </h2>
+
+                    <p>
+                        Universitas Cokroaminoto Palopo hadir sebagai tempat
+                        untuk mengembangkan potensi, memperluas wawasan, dan
+                        membangun kompetensi melalui pendidikan tinggi.
+                        Temukan bidang ilmu yang sesuai dengan minat dan
+                        bakatmu, dapatkan pengalaman belajar yang bermakna,
+                        serta persiapkan dirimu untuk menghadapi dunia kerja
+                        dan tantangan masa depan.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="about.html" class="btn-secondary">
+                            <i class="fas fa-university"></i>
+                            Kenali UNCP
+                        </a>
+
+                        <a href="https://pmb.uncp.ac.id/"
+                            class="btn-primary"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="fas fa-edit"></i>
+                            Daftar Sekarang
+                            <i class="fas fa-external-link-alt"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="wave-yellow"></div>
+            <div class="wave-green"></div>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="statistics-section">
+
+            <div class="statistics-heading">
+
+                <span class="section-label">TENTANG UNIVERSITAS</span>
+
+                <h2>Mengenal UNCP Lebih Dekat</h2>
+
+                <div class="title-line"></div>
+
+                <p>
+                    Universitas Cokroaminoto Palopo menyediakan berbagai
+                    pilihan bidang pendidikan dan jenjang studi untuk
+                    mendukung pengembangan akademik serta potensi mahasiswa.
+                </p>
+
+            </div>
+
+            <div class="statistics">
+
+                <div class="stat-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h2>4</h2>
+                        <p>Fakultas</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fas fa-book-open"></i>
+                    <div>
+                        <h2>13</h2>
+                        <p>Program Studi</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fas fa-layer-group"></i>
+                    <div>
+                        <h2>S1 & S2</h2>
+                        <p>Jenjang Pendidikan</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h2>Baik Sekali</h2>
+                        <p>Akreditasi Institusi</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAKULTAS -->
+        <section class="faculty-section" id="fakultas">
+
+            <div class="section-heading">
+
+                <span class="section-label">PILIHAN PENDIDIKAN</span>
+
+                <h2>Temukan Pilihan Fakultasmu!</h2>
+
+                <div class="title-line"></div>
+
+                <p>
+                    Setiap orang memiliki minat, bakat, dan cita-cita
+                    yang berbeda. Temukan bidang pendidikan yang sesuai
+                    dengan minat dan cita-citamu di Universitas
+                    Cokroaminoto Palopo.
+                </p>
+
+            </div>
+
+            <div class="faculty-grid">
+
+                <article class="faculty-card">
+
+                    <div class="faculty-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+
+                    <div class="faculty-content">
+
+                        <h3>FKIP</h3>
+
+                        <h4>Fakultas Keguruan dan Ilmu Pendidikan</h4>
+
+                        <p>
+                            Mengembangkan pengetahuan dan kompetensi
+                            di bidang pendidikan untuk mempersiapkan
+                            calon pendidik yang profesional,
+                            berkompeten, dan berkarakter.
+                        </p>
+
+                        <a href="couse.html" class="faculty-link">
+                            Lihat Program Studi
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="faculty-card">
+
+                    <div class="faculty-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+
+                    <div class="faculty-content">
+
+                        <h3>FAPERTA</h3>
+
+                        <h4>Fakultas Pertanian</h4>
+
+                        <p>
+                            Mempelajari ilmu pertanian dan pengembangan
+                            sektor agribisnis melalui pembelajaran
+                            akademik serta kegiatan praktik.
+                        </p>
+
+                        <a href="couse.html" class="faculty-link">
+                            Lihat Program Studi
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="faculty-card">
+
+                    <div class="faculty-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+
+                    <div class="faculty-content">
+
+                        <h3>FSAINS</h3>
+
+                        <h4>Fakultas Sains</h4>
+
+                        <p>
+                            Mengembangkan pemahaman ilmu pengetahuan
+                            melalui pembelajaran, penelitian, dan
+                            penerapan ilmu pengetahuan.
+                        </p>
+
+                        <a href="couse.html" class="faculty-link">
+                            Lihat Program Studi
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="faculty-card">
+
+                    <div class="faculty-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+
+                    <div class="faculty-content">
+
+                        <h3>FTKOM</h3>
+
+                        <h4>Fakultas Teknik Komputer</h4>
+
+                        <p>
+                            Mengembangkan kemampuan teknologi informasi,
+                            komputer, pemrograman, dan penerapan
+                            teknologi digital.
+                        </p>
+
+                        <a href="couse.html" class="faculty-link">
+                            Lihat Program Studi
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENGAPA MEMILIH UNCP -->
+        <section class="why-uncp">
+
+            <div class="why-container">
+
+                <div class="why-description">
+
+                    <span class="section-label">KEUNGGULAN KAMPUS</span>
+
+                    <h2>Mengapa Memilih UNCP?</h2>
+
+                    <div class="title-line"></div>
+
+                    <p>
+                        Memilih perguruan tinggi merupakan salah satu
+                        langkah penting dalam menentukan masa depan.
+                        Universitas Cokroaminoto Palopo menawarkan
+                        lingkungan pendidikan yang mendukung mahasiswa
+                        untuk mengembangkan kemampuan, memperluas
+                        pengalaman, dan mempersiapkan diri menghadapi
+                        dunia profesional.
+                    </p>
+
+                </div>
+
+
+                <div class="advantages">
+
+                    <div class="advantage-card">
+                        <i class="fas fa-medal"></i>
+                        <h3>Pendidikan Berkualitas</h3>
+                        <p>
+                            Mendukung proses pembelajaran melalui
+                            kegiatan akademik yang berorientasi pada
+                            pengembangan pengetahuan dan kompetensi mahasiswa.
+                        </p>
+                    </div>
+
+                    <div class="advantage-card">
+                        <i class="fas fa-coins"></i>
+                        <h3>Biaya Terjangkau</h3>
+                        <p>
+                            Memberikan pilihan pendidikan tinggi dengan
+                            informasi biaya kuliah melalui jalur
+                            penerimaan resmi.
+                        </p>
+                    </div>
+
+                    <div class="advantage-card">
+                        <i class="fas fa-building"></i>
+                        <h3>Fasilitas Pembelajaran</h3>
+                        <p>
+                            Menyediakan berbagai fasilitas pendukung
+                            kegiatan akademik dan pengembangan
+                            kemampuan mahasiswa.
+                        </p>
+                    </div>
+
+                    <div class="advantage-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Peluang Beasiswa</h3>
+                        <p>
+                            Memberikan informasi mengenai berbagai
+                            program beasiswa dan bantuan pendidikan
+                            sesuai persyaratan yang berlaku.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="student-image">
+                    <img src="images/DuaMahasiswa.png"
+                        alt="Dua mahasiswa Universitas Cokroaminoto Palopo">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AJAKAN PENDAFTARAN -->
+        <section class="admission-section">
+
+            <div class="admission-content">
+
+                <span class="section-label">
+                    PENERIMAAN MAHASISWA BARU
+                </span>
+
+                <h2>
+                    Saatnya Wujudkan Masa Depan
+                    <span>Bersama UNCP!</span>
+                </h2>
+
+                <p>
+                    Sudah menemukan bidang pendidikan yang sesuai dengan
+                    minat dan cita-citamu? Jangan lewatkan kesempatan
+                    untuk menjadi bagian dari Universitas Cokroaminoto
+                    Palopo. Kenali pilihan program studi, pelajari
+                    persyaratan penerimaan, dan persiapkan dirimu untuk
+                    memulai perjalanan pendidikan tinggi bersama UNCP.
+                </p>
+
+                <a href="https://pmb.uncp.ac.id/"
+                    class="btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <i class="fas fa-edit"></i>
+                    DAFTAR SEKARANG
+                    <i class="fas fa-external-link-alt"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <img src="images/Logo.png" alt="Logo UNCP">
+
+                <div>
+                    <h3>Explore UNCP</h3>
+                    <p>Universitas Cokroaminoto Palopo</p>
+                </div>
+
+            </div>
+
+            <p class="footer-description">
+                Temukan pilihan pendidikanmu, kembangkan potensimu,
+                dan wujudkan masa depan bersama UNCP.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/pmbuncp/"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram PMB UNCP">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://www.youtube.com/@universitascokroaminotopalopo"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube UNCP">
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@pmbuncp"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="TikTok PMB UNCP">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+
+            </div>
+
+            <p class="disclaimer">
+                Website ini merupakan media informasi dan promosi
+                yang dibuat untuk memenuhi penugasan mahasiswa.
+                Website ini bukan merupakan website resmi Universitas
+                Cokroaminoto Palopo maupun portal resmi Penerimaan
+                Mahasiswa Baru.
+            </p>
+
+            <p class="copyright">
+                &copy; 2026 Explore UNCP. Universitas Cokroaminoto Palopo.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="Script.js">
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       POPUP PMB
+    ===================================== */
+
+    const popup = document.getElementById("pmbPopup");
+    const tombolTutup = document.getElementById("closePopup");
+
+    function tutupPopup() {
+
+        if (!popup) return;
+
+        popup.classList.add("hidden");
+        popup.style.display = "none";
+        popup.setAttribute("aria-hidden", "true");
+
+    }
+
+    // Tombol X
+    if (tombolTutup) {
+
+        tombolTutup.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            tutupPopup();
+
+        });
+
+    }
+
+    // Klik area gelap di luar gambar
+    if (popup) {
+
+        popup.addEventListener("click", function (event) {
+
+            if (event.target === popup) {
+                tutupPopup();
+            }
+
+        });
+
+    }
+
+    // Tombol Escape
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            tutupPopup();
+        }
+
+    });
+
+
+    /* =====================================
+       NAVBAR MOBILE
+    ===================================== */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const terbuka =
+                navLinks.classList.contains("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                terbuka ? "true" : "false"
+            );
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+    }
+
+});
+
+    </script>
+
+</body>
+</html>

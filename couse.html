@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fakultas & Program Studi | Explore UNCP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #075b46;
+            --green-dark: #003e2e;
+            --green-light: #dcebdc;
+            --yellow: #ffcf00;
+            --sage: #dce9d9;
+            --blue: #e5f1f7;
+            --cream: #fff3d9;
+            --text: #17251f;
+            --muted: #65736c;
+            --white: #ffffff;
+            --shadow: 0 5px 18px rgba(0, 50, 35, .09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: #f8faf8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: rgba(255, 255, 255, .98);
+            border-bottom: 1px solid #E8EEE9;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, .045);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-container {
+            width: 94%;
+            max-width: 1400px;
+            min-height: 110px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+        }
+
+        .brand-text h2 {
+            color: #075B3D;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -.5px;
+            white-space: nowrap;
+        }
+
+        .brand-text p {
+            color: #718078;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links ul {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            list-style: none;
+        }
+
+        .nav-links ul li a {
+            position: relative;
+            display: inline-block;
+            color: #53645B;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .3s ease;
+        }
+
+        .nav-links ul li a:hover,
+        .nav-links ul li a.active {
+            color: #075B3D;
+        }
+
+        .nav-links ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -11px;
+            width: 0;
+            height: 4px;
+            background: #F5D64E;
+            border-radius: 10px;
+            transition: width .3s ease;
+        }
+
+        .nav-links ul li a:hover::after,
+        .nav-links ul li a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            background: #075B3D;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            background: #edf5f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(248,250,248,.98) 0%,
+                    rgba(248,250,248,.94) 36%,
+                    rgba(248,250,248,.25) 70%,
+                    rgba(248,250,248,.05) 100%
+                ),
+                url("images/Halamankampus.png") center 48% / cover no-repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 24px 55px 38px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 15px;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .breadcrumb i {
+            color: #7b8c83;
+            font-size: 11px;
+        }
+
+        .hero h1 {
+            color: var(--green);
+            font-size: clamp(30px, 4vw, 47px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 span {
+            color: #d9ad00;
+        }
+
+        .hero-description {
+            max-width: 570px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #202923;
+        }
+
+        .hero-underline {
+            width: 135px;
+            height: 6px;
+            background: var(--yellow);
+            border-radius: 20px;
+            margin: 8px 0 12px;
+        }
+
+        /* =========================
+           FILTER JENJANG
+        ========================= */
+
+        .filter-section {
+            max-width: 1500px;
+            margin: 25px auto 20px;
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-label {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            border: 1px solid #d3d9d5;
+            background: white;
+            border-radius: 25px;
+            padding: 9px 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+
+        /* =========================
+           KARTU FAKULTAS
+        ========================= */
+
+        .faculty-container {
+            max-width: 1500px;
+            margin: 20px auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+
+        .faculty-card {
+            min-height: 112px;
+            border: 3px solid transparent;
+            border-radius: 17px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: .25s;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .faculty-card.active {
+            border-color: var(--yellow);
+            box-shadow: 0 4px 14px rgba(0, 75, 50, .15);
+        }
+
+        .faculty-card.fkip {
+            background: linear-gradient(120deg, #dcebdc, #bcd8c5);
+            color: #075b46;
+        }
+
+        .faculty-card.faperta {
+            background: linear-gradient(120deg, #fff3d9, #f5e4b9);
+            color: #79551d;
+        }
+
+        .faculty-card.fsains {
+            background: linear-gradient(120deg, #e5f1f7, #c9e1ed);
+            color: #24536a;
+        }
+
+        .faculty-card.ftkom {
+            background: linear-gradient(120deg, #eee9f5, #dcd5e9);
+            color: #39304e;
+        }
+
+        .faculty-icon {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.85);
+            color: var(--green);
+            font-size: 30px;
+        }
+
+        .faculty-card h2 {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .faculty-card p {
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 220px;
+        }
+
+        .faculty-arrow {
+            margin-left: auto;
+            width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: white;
+            color: var(--green);
+            border-radius: 50%;
+        }
+
+        /* =========================
+           PANEL PROGRAM STUDI
+           DIBUAT LEBIH LEBAR
+        ========================= */
+
+        .program-panel {
+            width: calc(100% - 60px);
+            max-width: 1500px;
+            margin: 20px auto;
+            padding: 22px;
+            background: white;
+            border: 1px solid #e0e7e1;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .program-photo {
+            width: 100%;
+            height: 420px;
+            min-height: 420px;
+            align-self: start;
+            border-radius: 15px;
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent 65%,
+                    rgba(0,60,40,.15)
+                ),
+                url("images/Halamankampus.png") center center / cover no-repeat;
+        }
+
+        .program-content {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .program-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .program-heading h2 {
+            color: var(--green);
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .heading-line {
+            width: 6px;
+            height: 42px;
+            background: var(--yellow);
+            border-radius: 5px;
+        }
+
+        .program-heading h3 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .program-columns {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .program-group {
+            width: 100%;
+            margin-bottom: 17px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e1e7e2;
+            box-shadow: 0 3px 10px rgba(0,0,0,.05);
+        }
+
+        .group-title {
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .group-s1 .group-title {
+            background: #dcebdc;
+            color: #14633e;
+        }
+
+        .group-s2 .group-title {
+            background: #d6edf1;
+            color: #13546a;
+        }
+
+        .group-profesi .group-title {
+            background: #fff0d1;
+            color: #a85c13;
+        }
+
+        .group-title i {
+            font-size: 25px;
+        }
+
+        .program-list {
+            padding: 5px 17px 10px;
+            background: white;
+        }
+
+        .program-item {
+            min-height: 49px;
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 13px;
+            border-bottom: 1px solid #e8ece9;
+            padding: 8px;
+        }
+
+        .program-item:last-child {
+            border-bottom: none;
+        }
+
+        .level-tag {
+            text-align: center;
+            padding: 6px 10px;
+            border-radius: 20px;
+            color: white;
+            background: #08764f;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .group-s2 .level-tag {
+            background: #51add0;
+        }
+
+        .group-profesi .level-tag {
+            background: var(--yellow);
+            color: #302b15;
+        }
+
+        .program-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .detail-btn {
+            border: none;
+            background: transparent;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 7px;
+            transition: .2s;
+        }
+
+        .detail-btn:hover {
+            color: #bd8500;
+        }
+
+        .empty-message {
+            display: none;
+            padding: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            background: #f7faf7;
+            border-radius: 12px;
+        }
+
+        .empty-message i {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .availability {
+            margin-top: 17px;
+            padding: 14px 18px;
+            border-radius: 13px;
+            background: linear-gradient(90deg, #e5f1f7, #e2efdf);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .availability i {
+            color: #08764f;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+            width: calc(100% - 60px);
+            max-width: 1500px;
+            margin: 22px auto 45px;
+            padding: 20px 35px;
+            border-radius: 17px;
+            background: linear-gradient(105deg, #075b46, #23876b);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .cta-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cta-title i {
+            font-size: 42px;
+        }
+
+        .cta-title h2 {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .cta-description {
+            font-size: 12px;
+            line-height: 1.7;
+            font-style: italic;
+            max-width: 300px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 20px;
+            border-radius: 30px;
+            background: white;
+            color: var(--green-dark);
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .cta-btn.primary {
+            background: var(--yellow);
+            color: #1d271f;
+        }
+
+        /* =========================
+           MODAL DETAIL
+        ========================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(0,0,0,.58);
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 520px;
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0,0,0,.2);
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 18px;
+            top: 15px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #edf3ef;
+            color: var(--green);
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            color: var(--green);
+            font-size: 22px;
+            padding-right: 30px;
+            margin-bottom: 17px;
+        }
+
+        .modal-content p {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .modal-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green);
+            color: white;
+            padding: 11px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           RESPONSIVE TABLET
+        ========================= */
+
+        @media (max-width: 1150px) {
+
+            .faculty-card {
+                padding: 12px;
+            }
+
+            .faculty-card h2 {
+                font-size: 19px;
+            }
+
+            .faculty-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 24px;
+            }
+
+            .program-panel {
+                width: calc(100% - 40px);
+                grid-template-columns: 280px minmax(0, 1fr);
+                gap: 22px;
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .nav-container {
+                min-height: 85px;
+            }
+
+            .brand img {
+                width: 58px;
+                height: 58px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 10px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                padding: 16px 5% 22px;
+                background: white;
+                border-top: 1px solid #E8EEE9;
+                box-shadow: 0 8px 16px rgba(0, 50, 35, .10);
+            }
+
+            .nav-links.active {
+                display: block;
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+
+            .nav-links ul li a {
+                display: block;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .nav-links ul li a::after {
+                display: none;
+            }
+
+            .nav-links ul li a:hover,
+            .nav-links ul li a.active {
+                padding-left: 18px;
+                background: #DDECE2;
+                border-radius: 7px;
+            }
+
+            .faculty-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .program-panel {
+                width: calc(100% - 40px);
+                margin: 20px auto;
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .program-photo {
+                height: 340px;
+                min-height: 340px;
+            }
+
+            .program-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                width: calc(100% - 40px);
+            }
+
+        }
+
+        /* =========================
+           RESPONSIVE SMARTPHONE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+                width: 90%;
+                min-height: 76px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand img {
+                width: 49px;
+                height: 49px;
+            }
+
+            .brand-text h2 {
+                font-size: 18px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .nav-links {
+                top: 76px;
+            }
+
+            .hero {
+                min-height: 260px;
+            }
+
+            .hero-image {
+                background:
+                    linear-gradient(
+                        90deg,
+                        rgba(248,250,248,.96),
+                        rgba(248,250,248,.78)
+                    ),
+                    url("images/Halamankampus.png") center / cover no-repeat;
+            }
+
+            .hero-content {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .filter-section {
+                padding: 0 18px;
+                gap: 12px;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+            }
+
+            .faculty-container {
+                padding: 0 15px;
+                gap: 9px;
+            }
+
+            .faculty-card {
+                min-height: 100px;
+                gap: 8px;
+                padding: 9px;
+            }
+
+            .faculty-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 19px;
+            }
+
+            .faculty-card h2 {
+                font-size: 15px;
+            }
+
+            .faculty-card p {
+                font-size: 9px;
+            }
+
+            .faculty-arrow {
+                width: 22px;
+                height: 22px;
+                font-size: 10px;
+            }
+
+            .program-panel {
+                width: calc(100% - 24px);
+                margin: 16px auto;
+                padding: 13px;
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .program-photo {
+                width: 100%;
+                height: 220px;
+                min-height: 220px;
+                background-position: center;
+            }
+
+            .program-heading {
+                gap: 10px;
+            }
+
+            .program-heading h2 {
+                font-size: 27px;
+            }
+
+            .program-heading h3 {
+                font-size: 13px;
+            }
+
+            .heading-line {
+                height: 27px;
+            }
+
+            .group-title {
+                font-size: 16px;
+                padding: 10px 13px;
+            }
+
+            .program-item {
+                grid-template-columns: 45px minmax(0, 1fr);
+                gap: 8px;
+            }
+
+            .program-name {
+                font-size: 11px;
+            }
+
+            .detail-btn {
+                grid-column: 2;
+                justify-self: start;
+                padding: 2px 0;
+            }
+
+            .availability {
+                font-size: 10px;
+            }
+
+            .cta {
+                width: calc(100% - 24px);
+                margin: 18px auto 35px;
+                padding: 22px;
+                align-items: flex-start;
+            }
+
+            .cta-title h2 {
+                font-size: 18px;
+            }
+
+            .cta-title i {
+                font-size: 32px;
+            }
+
+            .cta-description {
+                max-width: none;
+            }
+
+            .cta-buttons {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 23px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .brand img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 8px;
+            }
+
+            .faculty-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+
+                <img src="images/Logo.png" alt="Logo UNCP">
+
+                <div class="brand-text">
+                    <h2><span>UNCP</span></h2>
+                    <p>PMB Universitas Cokroaminoto Palopo</p>
+                </div>
+
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html">Profil UNCP</a></li>
+                    <li><a href="couse.html" class="active">Fakultas & Prodi</a></li>
+                    <li><a href="blog.html">Jalur Pendaftaran</a></li>
+                    <li><a href="future.html">Jadwal & Biaya</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="mission.html">Beasiswa & Fasilitas</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                </ul>
+
+            </nav>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="hero-image"></div>
+
+        <div class="hero-content">
+
+            <div class="breadcrumb">
+                <i class="fas fa-house"></i>
+                <span>Beranda</span>
+                <i class="fas fa-chevron-right"></i>
+                <strong>Fakultas & Program Studi</strong>
+            </div>
+
+            <h1>Fakultas <span>&</span> Program Studi</h1>
+
+            <div class="hero-underline"></div>
+
+            <p class="hero-description">
+                Kenali pilihan bidang ilmu dan temukan program studi
+                yang sesuai dengan minatmu di Universitas Cokroaminoto Palopo.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FILTER JENJANG
+    ========================= -->
+
+    <section class="filter-section">
+
+        <span class="filter-label">Jenjang:</span>
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="Semua">
+                Semua
+            </button>
+
+            <button class="filter-btn" data-filter="S1">
+                S1
+            </button>
+
+            <button class="filter-btn" data-filter="S2">
+                S2
+            </button>
+
+            <button class="filter-btn" data-filter="Profesi">
+                Profesi
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         KARTU FAKULTAS
+    ========================= -->
+
+    <section class="faculty-container">
+
+        <button class="faculty-card fkip active" data-faculty="FKIP">
+
+            <span class="faculty-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </span>
+
+            <span>
+                <h2>FKIP</h2>
+                <p>Fakultas Keguruan dan Ilmu Pendidikan</p>
+            </span>
+
+            <span class="faculty-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </span>
+
+        </button>
+
+
+        <button class="faculty-card faperta" data-faculty="FAPERTA">
+
+            <span class="faculty-icon">
+                <i class="fas fa-leaf"></i>
+            </span>
+
+            <span>
+                <h2>FAPERTA</h2>
+                <p>Fakultas Pertanian</p>
+            </span>
+
+            <span class="faculty-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </span>
+
+        </button>
+
+
+        <button class="faculty-card fsains" data-faculty="FSAINS">
+
+            <span class="faculty-icon">
+                <i class="fas fa-flask"></i>
+            </span>
+
+            <span>
+                <h2>FSAINS</h2>
+                <p>Fakultas Sains</p>
+            </span>
+
+            <span class="faculty-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </span>
+
+        </button>
+
+
+        <button class="faculty-card ftkom" data-faculty="FTKOM">
+
+            <span class="faculty-icon">
+                <i class="fas fa-desktop"></i>
+            </span>
+
+            <span>
+                <h2>FTKOM</h2>
+                <p>Fakultas Teknik Komputer</p>
+            </span>
+
+            <span class="faculty-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </span>
+
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         DAFTAR PROGRAM STUDI
+    ========================= -->
+
+    <main class="program-panel">
+
+        <div class="program-photo"></div>
+
+        <div class="program-content">
+
+            <div class="program-heading">
+
+                <h2 id="facultyCode">FKIP</h2>
+
+                <div class="heading-line"></div>
+
+                <h3 id="facultyName">
+                    Fakultas Keguruan dan Ilmu Pendidikan
+                </h3>
+
+            </div>
+
+            <div class="program-columns">
+
+                <div id="leftColumn"></div>
+
+                <div id="rightColumn"></div>
+
+            </div>
+
+            <div class="empty-message" id="emptyMessage">
+
+                <i class="fas fa-circle-info"></i>
+
+                Program studi untuk jenjang ini belum tersedia
+                dalam data halaman.
+
+            </div>
+
+            <div class="availability">
+
+                <i class="fas fa-circle-info"></i>
+
+                <p>
+                    Ketersediaan program penerimaan mengikuti ketentuan PMB
+                    tahun akademik berjalan. Periksa informasi terbaru pada
+                    portal resmi PMB UNCP.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         CTA PENDAFTARAN
+    ========================= -->
+
+    <section class="cta">
+
+        <div class="cta-title">
+
+            <i class="fas fa-graduation-cap"></i>
+
+            <h2>Sudah menemukan pilihanmu?</h2>
+
+        </div>
+
+        <p class="cta-description">
+            Lanjutkan dengan melihat jalur pendaftaran atau langsung
+            daftar di portal resmi PMB UNCP.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="Blog.html" class="cta-btn">
+
+                <i class="fas fa-list-ul"></i>
+                Lihat Jalur Pendaftaran
+
+            </a>
+
+            <a
+                href="https://pmb.uncp.ac.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-btn primary">
+
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                Daftar melalui Portal PMB Resmi
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MODAL DETAIL PROGRAM
+    ========================= -->
+
+    <div
+        class="modal"
+        id="detailModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle">
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                type="button"
+                aria-label="Tutup">
+
+                &times;
+
+            </button>
+
+            <h2 id="modalTitle">Nama Program Studi</h2>
+
+            <p>
+                <strong>Fakultas:</strong>
+                <span id="modalFaculty"></span>
+            </p>
+
+            <p>
+                <strong>Jenjang:</strong>
+                <span id="modalLevel"></span>
+            </p>
+
+            <p>
+                <strong>Deskripsi:</strong>
+                <span id="modalDescription"></span>
+            </p>
+
+            <a
+                href="https://pmb.uncp.ac.id/program-studi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="modal-link">
+
+                Informasi Resmi Program Studi
+                <i class="fas fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           DATA PROGRAM STUDI
+        ========================= */
+
+        const facultyData = {
+
+            FKIP: {
+                name: "Fakultas Keguruan dan Ilmu Pendidikan",
+
+                programs: [
+                    {
+                        name: "Pendidikan Pancasila dan Kewarganegaraan",
+                        level: "S1",
+                        description: "Bidang pendidikan Pancasila, kewarganegaraan, dan pembelajaran nilai-nilai kebangsaan."
+                    },
+                    {
+                        name: "Pendidikan Matematika",
+                        level: "S1",
+                        description: "Bidang pendidikan matematika dan pengembangan kemampuan numerik."
+                    },
+                    {
+                        name: "Pendidikan Bahasa Indonesia",
+                        level: "S1",
+                        description: "Bidang pendidikan bahasa, sastra, literasi, dan pembelajaran Bahasa Indonesia."
+                    },
+                    {
+                        name: "Pendidikan Bahasa Inggris",
+                        level: "S1",
+                        description: "Bidang pendidikan dan pembelajaran Bahasa Inggris."
+                    },
+                    {
+                        name: "Pendidikan Biologi",
+                        level: "S1",
+                        description: "Bidang pendidikan biologi dan pembelajaran ilmu kehidupan."
+                    },
+                    {
+                        name: "Pendidikan Guru Sekolah Dasar (PGSD)",
+                        level: "S1",
+                        description: "Bidang pendidikan dan pembelajaran untuk jenjang sekolah dasar."
+                    },
+                    {
+                        name: "Pendidikan Matematika",
+                        level: "S2",
+                        description: "Program magister dalam bidang pendidikan matematika."
+                    },
+                    {
+                        name: "Pendidikan Profesi Guru (PPG)",
+                        level: "Profesi",
+                        description: "Program pendidikan profesi guru."
+                    }
+                ]
+            },
+
+            FAPERTA: {
+                name: "Fakultas Pertanian",
+
+                programs: [
+                    {
+                        name: "Agroteknologi",
+                        level: "S1",
+                        description: "Bidang budidaya tanaman, teknologi produksi pertanian, dan pengelolaan sumber daya pertanian."
+                    },
+                    {
+                        name: "Agribisnis",
+                        level: "S1",
+                        description: "Bidang usaha pertanian, manajemen agribisnis, dan pengembangan ekonomi pertanian."
+                    },
+                    {
+                        name: "Ilmu Pertanian",
+                        level: "S2",
+                        description: "Program magister dalam bidang ilmu pertanian."
+                    }
+                ]
+            },
+
+            FSAINS: {
+                name: "Fakultas Sains",
+
+                programs: [
+                    {
+                        name: "Matematika",
+                        level: "S1",
+                        description: "Bidang ilmu matematika, analisis, pemodelan, dan penerapan matematika."
+                    },
+                    {
+                        name: "Fisika",
+                        level: "S1",
+                        description: "Bidang ilmu fisika dan kajian mengenai gejala serta hukum alam."
+                    },
+                    {
+                        name: "Biologi",
+                        level: "S1",
+                        description: "Bidang ilmu kehidupan, organisme, dan lingkungan."
+                    },
+                    {
+                        name: "Kimia",
+                        level: "S1",
+                        description: "Bidang ilmu kimia dan kajian mengenai materi serta perubahannya."
+                    }
+                ]
+            },
+
+            FTKOM: {
+                name: "Fakultas Teknik Komputer",
+
+                programs: [
+                    {
+                        name: "Informatika",
+                        level: "S1",
+                        description: "Bidang komputasi, rekayasa perangkat lunak, dan teknologi komputer."
+                    },
+                    {
+                        name: "Pendidikan Teknologi Informasi",
+                        level: "S1",
+                        description: "Bidang pendidikan teknologi informasi dan pembelajaran teknologi digital."
+                    }
+                ]
+            }
+
+        };
+
+
+        /* =========================
+           VARIABEL
+        ========================= */
+
+        let selectedFaculty = "FKIP";
+        let selectedFilter = "Semua";
+
+        const facultyCards =
+            document.querySelectorAll(".faculty-card");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const facultyCode =
+            document.getElementById("facultyCode");
+
+        const facultyName =
+            document.getElementById("facultyName");
+
+        const leftColumn =
+            document.getElementById("leftColumn");
+
+        const rightColumn =
+            document.getElementById("rightColumn");
+
+        const emptyMessage =
+            document.getElementById("emptyMessage");
+
+
+        /* =========================
+           PILIH FAKULTAS
+        ========================= */
+
+        facultyCards.forEach(card => {
+
+            card.addEventListener("click", function() {
+
+                selectedFaculty = this.dataset.faculty;
+
+                facultyCards.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                selectedFilter = "Semua";
+
+                filterButtons.forEach(button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.filter === "Semua"
+                    );
+
+                });
+
+                renderPrograms();
+
+            });
+
+        });
+
+
+        /* =========================
+           FILTER JENJANG
+        ========================= */
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                selectedFilter = this.dataset.filter;
+
+                filterButtons.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                renderPrograms();
+
+            });
+
+        });
+
+
+        /* =========================
+           MENAMPILKAN PROGRAM
+        ========================= */
+
+        function renderPrograms() {
+
+            leftColumn.innerHTML = "";
+            rightColumn.innerHTML = "";
+
+            let programs = [];
+
+            if (selectedFilter === "Semua") {
+
+                const faculty = facultyData[selectedFaculty];
+
+                programs = faculty.programs.map(program => ({
+                    ...program,
+                    faculty: faculty.name
+                }));
+
+                facultyCode.textContent = selectedFaculty;
+                facultyName.textContent = faculty.name;
+
+            } else {
+
+                Object.keys(facultyData).forEach(code => {
+
+                    const faculty = facultyData[code];
+
+                    faculty.programs.forEach(program => {
+
+                        if (program.level === selectedFilter) {
+
+                            programs.push({
+                                ...program,
+                                faculty: faculty.name
+                            });
+
+                        }
+
+                    });
+
+                });
+
+                facultyCode.textContent = selectedFilter;
+
+                facultyName.textContent =
+                    selectedFilter === "S1"
+                        ? "Seluruh Program Sarjana"
+                        : selectedFilter === "S2"
+                            ? "Seluruh Program Pascasarjana"
+                            : "Seluruh Program Profesi";
+
+            }
+
+
+            if (programs.length === 0) {
+
+                emptyMessage.style.display = "block";
+
+            } else {
+
+                emptyMessage.style.display = "none";
+
+                const group = document.createElement("section");
+
+                group.className =
+                    "program-group " +
+                    (selectedFilter === "S2"
+                        ? "group-s2"
+                        : selectedFilter === "Profesi"
+                            ? "group-profesi"
+                            : "group-s1");
+
+                const title = document.createElement("div");
+                title.className = "group-title";
+
+                title.innerHTML = `
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>
+                        ${selectedFilter === "Semua"
+                            ? "Program Studi"
+                            : "Program " + selectedFilter}
+                    </span>
+                `;
+
+                const list = document.createElement("div");
+                list.className = "program-list";
+
+
+                programs.forEach(program => {
+
+                    const item = document.createElement("div");
+                    item.className = "program-item";
+
+                    const level = document.createElement("span");
+                    level.className = "level-tag";
+                    level.textContent = program.level;
+
+                    const name = document.createElement("span");
+                    name.className = "program-name";
+                    name.textContent = program.name;
+
+                    const detailButton =
+                        document.createElement("button");
+
+                    detailButton.className = "detail-btn";
+                    detailButton.type = "button";
+
+                    detailButton.innerHTML =
+                        'Lihat Detail <i class="fas fa-chevron-right"></i>';
+
+                    detailButton.addEventListener("click", function() {
+                        showDetail(program);
+                    });
+
+                    item.append(level, name, detailButton);
+
+                    list.appendChild(item);
+
+                });
+
+                group.append(title, list);
+
+                leftColumn.appendChild(group);
+
+            }
+
+        }
+
+
+        /* =========================
+           DETAIL PROGRAM STUDI
+        ========================= */
+
+        const detailModal =
+            document.getElementById("detailModal");
+
+        function showDetail(program) {
+
+            document.getElementById("modalTitle").textContent =
+                program.name;
+
+            document.getElementById("modalFaculty").textContent =
+                program.faculty;
+
+            document.getElementById("modalLevel").textContent =
+                program.level;
+
+            document.getElementById("modalDescription").textContent =
+                program.description;
+
+            detailModal.classList.add("show");
+
+        }
+
+
+        function closeDetail() {
+            detailModal.classList.remove("show");
+        }
+
+
+        document.getElementById("closeModal")
+            .addEventListener("click", closeDetail);
+
+
+        detailModal.addEventListener("click", function(event) {
+
+            if (event.target === detailModal) {
+                closeDetail();
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeDetail();
+            }
+
+        });
+
+
+        /* =========================
+           MENU MOBILE
+        ========================= */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        if (menuToggle && navLinks) {
+
+            menuToggle.addEventListener("click", function() {
+
+                const isOpen =
+                    navLinks.classList.toggle("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    isOpen
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen
+                        ? "Tutup menu navigasi"
+                        : "Buka menu navigasi"
+                );
+
+                menuToggle.innerHTML = isOpen
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
+
+            });
+
+
+            navLinks.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", function() {
+
+                    navLinks.classList.remove("active");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuToggle.setAttribute(
+                        "aria-label",
+                        "Buka menu navigasi"
+                    );
+
+                    menuToggle.innerHTML =
+                        '<i class="fas fa-bars"></i>';
+
+                });
+
+            });
+
+        }
+
+
+        /* =========================
+           TAMPILAN AWAL
+        ========================= */
+
+        renderPrograms();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil UNCP | Explore UNCP</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #173C2B;
+            background: #FFFFFF;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           NAVIGASI
+        ===================================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid #E8EEE9;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.045);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-container {
+            width: 94%;
+            max-width: 1400px;
+            min-height: 110px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+        }
+
+        .brand-text h2 {
+            color: #075B3D;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .brand-text p {
+            color: #718078;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links ul {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            list-style: none;
+        }
+
+        .nav-links ul li a {
+            position: relative;
+            display: inline-block;
+            color: #53645B;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s ease;
+        }
+
+        .nav-links ul li a:hover,
+        .nav-links ul li a.active {
+            color: #075B3D;
+        }
+
+        .nav-links ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -11px;
+            width: 0;
+            height: 4px;
+            background: #F5D64E;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links ul li a:hover::after,
+        .nav-links ul li a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            background: #075B3D;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* =====================================
+           HERO PROFIL
+        ===================================== */
+
+        .profile-hero {
+            position: relative;
+            min-height: 465px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: white;
+            isolation: isolate;
+        }
+
+        .profile-hero-image {
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: 67%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .profile-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .profile-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(
+                90deg,
+                #fff 0%,
+                #fff 32%,
+                rgba(255,255,255,.95) 40%,
+                rgba(255,255,255,.55) 51%,
+                transparent 68%
+            );
+        }
+
+        .profile-container {
+            width: 88%;
+            max-width: 1400px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+            padding: 45px 0 75px;
+        }
+
+        .profile-intro {
+            max-width: 500px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 17px;
+        }
+
+        .breadcrumb span {
+            color: #087343;
+            font-weight: 600;
+        }
+
+        .profile-intro h1 {
+            font-size: clamp(34px, 4vw, 45px);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #075B3D;
+            margin-bottom: 15px;
+        }
+
+        .profile-yellow-line {
+            width: 120px;
+            height: 6px;
+            background: #F5D64E;
+            border-radius: 10px;
+            margin-bottom: 17px;
+        }
+
+        .profile-intro p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .profile-wave-yellow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: #F5D64E;
+            clip-path: polygon(
+                0 40%, 12% 72%, 25% 100%,
+                55% 100%, 75% 95%, 100% 5%,
+                100% 100%, 0 100%
+            );
+            z-index: 2;
+        }
+
+        .profile-wave-green {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #00804F;
+            clip-path: polygon(
+                0 35%, 13% 75%, 28% 100%,
+                57% 100%, 78% 95%, 100% 0,
+                100% 100%, 0 100%
+            );
+            z-index: 3;
+        }
+
+        /* =====================================
+           INFORMASI UNIVERSITAS
+        ===================================== */
+
+        .profile-stats {
+            width: 86%;
+            max-width: 1150px;
+            min-height: 95px;
+            margin: -25px auto 40px;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.10);
+            position: relative;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .profile-stat {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 8px 15px;
+            border-right: 1px solid #ddd;
+        }
+
+        .profile-stat:last-child {
+            border-right: none;
+        }
+
+        .profile-stat-icon {
+            color: #087343;
+            font-size: 32px;
+        }
+
+        .profile-stat span {
+            display: block;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .profile-stat h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #123B2B;
+        }
+
+        /* =====================================
+           SEJARAH UNCP
+        ===================================== */
+
+        .profile-history-section {
+            width: 88%;
+            max-width: 1400px;
+            margin: 45px auto 60px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-title-mark {
+            width: 7px;
+            min-width: 7px;
+            height: 48px;
+            background: #F5D64E;
+            border-radius: 10px;
+        }
+
+        .section-title h2 {
+            color: #075B3D;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .history-main-card {
+            background: #fff;
+            border: 1px solid #e5ece7;
+            border-radius: 20px;
+            padding: 30px 35px;
+            box-shadow: 0 6px 22px rgba(0,65,43,.07);
+        }
+
+        .history-intro {
+            max-width: 950px;
+            margin-bottom: 35px;
+        }
+
+        .history-intro h3 {
+            font-size: 21px;
+            color: #075B3D;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .history-intro p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .history-timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-timeline::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            bottom: 35px;
+            left: 167px;
+            width: 3px;
+            background: linear-gradient(to bottom,#087343,#b7d9c4);
+        }
+
+        .history-timeline-item {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 35px;
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        .history-timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .history-year {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-right: 15px;
+            padding-top: 2px;
+        }
+
+        .year-label {
+            display: inline-block;
+            background: #FFF3C4;
+            color: #174B35;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            min-width: 135px;
+            text-align: center;
+        }
+
+        .history-dot {
+            position: absolute;
+            right: -6px;
+            top: 7px;
+            width: 17px;
+            height: 17px;
+            background: #F5D64E;
+            border: 4px solid #087343;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .history-detail {
+            padding-left: 5px;
+        }
+
+        .history-detail h3 {
+            color: #075B3D;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .history-detail p {
+            color: #444;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 850px;
+        }
+
+        .history-conclusion {
+            margin-top: 30px;
+            padding: 20px 25px;
+            background: #EDF7EF;
+            border-left: 5px solid #087343;
+            border-radius: 12px;
+        }
+
+        .history-conclusion h3 {
+            color: #075B3D;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .history-conclusion p {
+            color: #444;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           VISI DAN MISI UNCP
+        ===================================== */
+
+        .vision-mission-section {
+            width: 88%;
+            max-width: 1400px;
+            margin: 65px auto 80px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            align-items: stretch;
+            gap: 25px;
+        }
+
+        .vision-card,
+        .mission-card {
+            position: relative;
+            padding: 32px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #E5ECE7;
+        }
+
+        .vision-card {
+            background: #FFF9DF;
+        }
+
+        .mission-card {
+            background: #F0F6F0;
+        }
+
+        .vision-card h2,
+        .mission-card h2 {
+            color: #075B3D;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .vision-line,
+        .mission-line {
+            width: 65px;
+            height: 5px;
+            background: #F5D64E;
+            border-radius: 10px;
+            margin-bottom: 23px;
+        }
+
+        .vision-card p {
+            color: #173C2B;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.9;
+        }
+
+        .mission-list {
+            list-style: none;
+            counter-reset: mission;
+        }
+
+        .mission-list li {
+            counter-increment: mission;
+            position: relative;
+            padding-left: 48px;
+            margin-bottom: 20px;
+            color: #53645B;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .mission-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .mission-list li::before {
+            content: counter(mission, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #075B3D;
+            background: #DDECE2;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .footer {
+            background: #033622;
+            color: white;
+            padding: 45px 5% 20px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .footer-brand h3 {
+            font-size: 21px;
+            font-weight: 800;
+            text-align: left;
+        }
+
+        .footer-brand p {
+            font-size: 11px;
+            text-align: left;
+            color: rgba(255,255,255,.7);
+        }
+
+        .footer-description {
+            max-width: 650px;
+            margin: 15px auto;
+            color: rgba(255,255,255,.8);
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(255,255,255,.12);
+            border-radius: 50%;
+            font-size: 18px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .social-links a:hover {
+            color: #033622;
+            background: #F5D64E;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.2);
+            padding-top: 18px;
+            margin-top: 22px;
+            color: rgba(255,255,255,.65);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           RESPONSIVE TABLET
+        ===================================== */
+
+        @media (max-width: 1200px) and (min-width: 901px) {
+
+            .nav-container {
+                width: 96%;
+                gap: 15px;
+            }
+
+            .brand {
+                gap: 10px;
+            }
+
+            .brand img {
+                width: 59px;
+                height: 59px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 10px;
+            }
+
+            .nav-links ul {
+                gap: 12px;
+            }
+
+            .nav-links ul li a {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .nav-container {
+                min-height: 85px;
+            }
+
+            .brand img {
+                width: 58px;
+                height: 58px;
+            }
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-text p {
+                font-size: 10px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                padding: 16px 5% 22px;
+                background: white;
+                border-top: 1px solid #E8EEE9;
+                box-shadow: 0 12px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.active {
+                display: block;
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+
+            .nav-links ul li a {
+                display: block;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .nav-links ul li a::after {
+                display: none;
+            }
+
+            .nav-links ul li a:hover,
+            .nav-links ul li a.active {
+                padding-left: 18px;
+                background: #DDECE2;
+                border-radius: 7px;
+            }
+
+            .vision-mission-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE MOBILE
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .profile-hero {
+                min-height: 570px;
+                align-items: flex-start;
+            }
+
+            .profile-hero-image {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: 48%;
+            }
+
+            .profile-hero::before {
+                background: linear-gradient(
+                    180deg,
+                    #fff 0%,
+                    #fff 42%,
+                    rgba(255,255,255,.85) 58%,
+                    transparent 100%
+                );
+            }
+
+            .profile-container {
+                width: 88%;
+                padding-top: 30px;
+            }
+
+            .profile-intro h1 {
+                font-size: 32px;
+            }
+
+            .profile-intro p {
+                font-size: 13px;
+            }
+
+            .profile-wave-yellow {
+                height: 65px;
+            }
+
+            .profile-wave-green {
+                height: 50px;
+            }
+
+            .profile-stats {
+                width: 90%;
+                grid-template-columns: 1fr;
+                margin-top: -15px;
+            }
+
+            .profile-stat {
+                justify-content: flex-start;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+                padding: 12px 10px;
+            }
+
+            .profile-stat:last-child {
+                border-bottom: none;
+            }
+
+            .profile-history-section,
+            .vision-mission-section {
+                width: 90%;
+            }
+
+            .history-main-card {
+                padding: 22px 18px;
+            }
+
+            .history-timeline::before {
+                left: 8px;
+                top: 10px;
+                bottom: 30px;
+            }
+
+            .history-timeline-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding-left: 30px;
+                padding-bottom: 27px;
+            }
+
+            .history-year {
+                justify-content: flex-start;
+                padding: 0;
+            }
+
+            .history-dot {
+                left: -29px;
+                right: auto;
+                top: 8px;
+            }
+
+            .year-label {
+                min-width: 0;
+                font-size: 12px;
+                padding: 7px 13px;
+            }
+
+            .history-detail {
+                padding: 0;
+            }
+
+            .history-detail h3 {
+                font-size: 15px;
+            }
+
+            .history-detail p {
+                font-size: 12px;
+            }
+
+            .vision-card,
+            .mission-card {
+                padding: 23px 19px;
+            }
+
+            .vision-card p {
+                font-size: 14px;
+            }
+
+            .mission-list li {
+                font-size: 12px;
+                padding-left: 43px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+                width: 90%;
+                min-height: 76px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand img {
+                width: 49px;
+                height: 49px;
+            }
+
+            .brand-text h2 {
+                font-size: 18px;
+            }
+
+            .brand-text p {
+                font-size: 9px;
+            }
+
+            .nav-links {
+                top: 76px;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+
+            .profile-stats {
+                padding: 12px;
+            }
+
+            .profile-stat h3 {
+                font-size: 14px;
+            }
+
+            .history-intro p,
+            .history-conclusion p {
+                font-size: 12px;
+            }
+
+            .vision-card h2,
+            .mission-card h2 {
+                font-size: 22px;
+            }
+
+            .footer {
+                padding: 40px 5% 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .brand img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 8px;
+            }
+
+            .profile-intro h1 {
+                font-size: 29px;
+            }
+
+            .section-title h2 {
+                font-size: 19px;
+            }
+        }
+
+        /* =====================================
+           AKSESIBILITAS
+        ===================================== */
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #F5D64E;
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGASI
+    ===================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+
+                <img src="images/Logo.png" alt="Logo UNCP">
+
+                <div class="brand-text">
+                    <h2><span>UNCP</span></h2>
+                    <p>PMB Universitas Cokroaminoto Palopo</p>
+                </div>
+
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html" class="active">Profil UNCP</a></li>
+                    <li><a href="couse.html">Fakultas &amp; Prodi</a></li>
+                    <li><a href="blog.html">Jalur Pendaftaran</a></li>
+                    <li><a href="future.html">Jadwal &amp; Biaya</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                    <li><a href="mission.html">Beasiswa &amp; Fasilitas</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                </ul>
+
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                type="button">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HERO PROFIL
+        ===================================== -->
+
+        <section class="profile-hero">
+
+            <div class="profile-hero-image">
+                <img src="images/Parkir.png"
+                    alt="Gedung Universitas Cokroaminoto Palopo">
+            </div>
+
+            <div class="profile-container">
+
+                <div class="profile-intro">
+
+                    <div class="breadcrumb">
+                        Beranda / <span>Profil UNCP</span>
+                    </div>
+
+                    <h1>
+                        Profil Universitas
+                        Cokroaminoto Palopo
+                    </h1>
+
+                    <div class="profile-yellow-line"></div>
+
+                    <p>
+                        Universitas Cokroaminoto Palopo merupakan
+                        perguruan tinggi yang hadir untuk menyelenggarakan
+                        pendidikan, mengembangkan ilmu pengetahuan,
+                        serta membentuk sumber daya manusia yang
+                        berkualitas dan berdaya saing.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="profile-wave-yellow"></div>
+            <div class="profile-wave-green"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             INFORMASI UNIVERSITAS
+        ===================================== -->
+
+        <section class="profile-stats">
+
+            <div class="profile-stat">
+
+                <i class="fas fa-university profile-stat-icon"></i>
+
+                <div>
+                    <span>Nama Perguruan Tinggi</span>
+                    <h3>Universitas Cokroaminoto Palopo</h3>
+                </div>
+
+            </div>
+
+            <div class="profile-stat">
+
+                <i class="fas fa-calendar-alt profile-stat-icon"></i>
+
+                <div>
+                    <span>Tahun Berdiri sebagai Universitas</span>
+                    <h3>2005</h3>
+                </div>
+
+            </div>
+
+            <div class="profile-stat">
+
+                <i class="fas fa-map-marker-alt profile-stat-icon"></i>
+
+                <div>
+                    <span>Lokasi</span>
+                    <h3>Kota Palopo, Sulawesi Selatan</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SEJARAH UNCP
+        ===================================== -->
+
+        <section class="profile-history-section">
+
+            <div class="section-title">
+
+                <span class="section-title-mark"></span>
+
+                <div>
+                    <h2>Sejarah Universitas Cokroaminoto Palopo</h2>
+
+                    <p>
+                        Perjalanan perkembangan UNCP dari awal berdiri
+                        hingga menjadi universitas.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="history-main-card">
+
+                <div class="history-intro">
+
+                    <h3>Perjalanan Sejarah UNCP</h3>
+
+                    <p>
+                        Universitas Cokroaminoto Palopo merupakan
+                        perguruan tinggi yang mengalami perjalanan
+                        panjang dalam perkembangan pendidikan tinggi.
+                        Perjalanannya dimulai dari lembaga pendidikan
+                        keguruan hingga berkembang menjadi universitas.
+                    </p>
+
+                </div>
+
+                <div class="history-timeline">
+
+                    <article class="history-timeline-item">
+
+                        <div class="history-year">
+                            <span class="history-dot"></span>
+                            <span class="year-label">1 Maret 1967</span>
+                        </div>
+
+                        <div class="history-detail">
+
+                            <h3>Awal Berdirinya FKIP</h3>
+
+                            <p>
+                                Perjalanan UNCP bermula dari Fakultas
+                                Keguruan dan Ilmu Pendidikan (FKIP)
+                                Universitas Cokroaminoto Makassar filial
+                                Pinrang yang dibina oleh Yayasan Perguruan
+                                Tinggi Cokroaminoto Makassar.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="history-timeline-item">
+
+                        <div class="history-year">
+                            <span class="history-dot"></span>
+                            <span class="year-label">24 Januari 1976</span>
+                        </div>
+
+                        <div class="history-detail">
+
+                            <h3>Menjadi STKIP Cokroaminoto Palopo</h3>
+
+                            <p>
+                                FKIP Universitas Cokroaminoto Makassar
+                                filial Pinrang berubah menjadi Sekolah
+                                Tinggi Keguruan dan Ilmu Pendidikan
+                                (STKIP) Cokroaminoto Palopo berdasarkan
+                                SK Koordinator Kopertis Wilayah VII
+                                Nomor II Tahun 1976.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="history-timeline-item">
+
+                        <div class="history-year">
+                            <span class="history-dot"></span>
+                            <span class="year-label">23 Februari 1995</span>
+                        </div>
+
+                        <div class="history-detail">
+
+                            <h3>Berdirinya STIPER Cokroaminoto Palopo</h3>
+
+                            <p>
+                                Yayasan Perguruan Tinggi Cokroaminoto
+                                Palopo mendirikan Sekolah Tinggi Ilmu
+                                Pertanian (STIPER) Cokroaminoto Palopo
+                                berdasarkan SK Menteri Pendidikan dan
+                                Kebudayaan Nomor 014/D/O/1995.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="history-timeline-item">
+
+                        <div class="history-year">
+                            <span class="history-dot"></span>
+                            <span class="year-label">6 Juli 2005</span>
+                        </div>
+
+                        <div class="history-detail">
+
+                            <h3>Terbentuknya Universitas Cokroaminoto Palopo</h3>
+
+                            <p>
+                                STKIP dan STIPER Cokroaminoto Palopo
+                                bergabung dan berubah bentuk menjadi
+                                Universitas Cokroaminoto Palopo (UNCP)
+                                berdasarkan SK Menteri Pendidikan
+                                Nasional Nomor 95/D/O/2005.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="history-conclusion">
+
+                    <h3>UNCP Hari Ini</h3>
+
+                    <p>
+                        Perjalanan panjang tersebut menjadi bagian
+                        dari perkembangan Universitas Cokroaminoto
+                        Palopo dalam menyelenggarakan pendidikan
+                        tinggi dan mengembangkan sumber daya manusia.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             VISI DAN MISI UNCP
+        ===================================== -->
+
+        <section class="vision-mission-section">
+
+            <!-- VISI -->
+
+            <div class="vision-card">
+
+                <h2>Visi</h2>
+
+                <div class="vision-line"></div>
+
+                <p>
+                    Pada tahun 2030 menjadi perguruan tinggi yang unggul
+                    pada tataran nasional dalam menghasilkan dan
+                    mengembangkan ilmu pengetahuan, teknologi dan seni.
+                </p>
+
+            </div>
+
+
+            <!-- MISI -->
+
+            <div class="mission-card">
+
+                <h2>Misi</h2>
+
+                <div class="mission-line"></div>
+
+                <ol class="mission-list">
+
+                    <li>
+                        Menyiapkan peserta didik menjadi anggota masyarakat
+                        yang bermoral serta memiliki kemampuan akademik
+                        dan atau profesional yang unggul dan mampu bersaing
+                        secara nasional maupun internasional.
+                    </li>
+
+                    <li>
+                        Menemukan, mengembangkan, menciptakan karya di bidang
+                        ilmu pengetahuan, teknologi dan budaya, serta
+                        menyebarkannya demi kepentingan ilmu pengetahuan
+                        dan kesejahteraan umat manusia.
+                    </li>
+
+                    <li>
+                        Meningkatkan kualitas dosen dan tenaga kependidikan
+                        lainnya dalam melaksanakan berbagai program pendidikan,
+                        penelitian dan pengabdian kepada masyarakat sesuai
+                        dengan kebutuhan pembangunan.
+                    </li>
+
+                    <li>
+                        Berperan dalam meningkatkan kemajuan daerah dan bangsa
+                        melalui lulusan yang berwawasan global, toleran
+                        dan cinta damai.
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ===================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/Logo.png" alt="Logo UNCP">
+
+            <div>
+                <h3>Explore UNCP</h3>
+                <p>Universitas Cokroaminoto Palopo</p>
+            </div>
+
+        </div>
+
+        <p class="footer-description">
+            Wujudkan masa depanmu bersama Universitas Cokroaminoto Palopo.
+        </p>
+
+        <div class="social-links">
+
+            <a href="https://www.instagram.com/pmbuncp/"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram PMB UNCP">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@universitascokroaminotopalopo"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="YouTube UNCP">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@pmbuncp"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="TikTok PMB UNCP">
+                <i class="fab fa-tiktok"></i>
+            </a>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 Explore UNCP. Universitas Cokroaminoto Palopo.
+            <br>
+            Website ini merupakan proyek tugas mahasiswa dan bukan
+            portal resmi pendaftaran UNCP.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT NAVIGASI
+    ===================================== -->
+
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuToggle && navLinks) {
+
+            menuToggle.addEventListener("click", function () {
+
+                const isOpen = navLinks.classList.toggle("active");
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    isOpen
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+                );
+
+                menuToggle.innerHTML = isOpen
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
+
+            });
+
+            navLinks.querySelectorAll("a").forEach(function(link) {
+
+                link.addEventListener("click", function() {
+
+                    navLinks.classList.remove("active");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuToggle.setAttribute(
+                        "aria-label",
+                        "Buka menu navigasi"
+                    );
+
+                    menuToggle.innerHTML =
+                        '<i class="fas fa-bars"></i>';
+
+                });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

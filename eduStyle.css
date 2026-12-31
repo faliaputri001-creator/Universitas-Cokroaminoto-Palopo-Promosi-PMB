@@ -1,0 +1,1430 @@
+
+/* =========================================
+   RESET DAN VARIABEL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #075B3D;
+    --dark-green: #06452F;
+    --deep-green: #033622;
+    --yellow: #F5D64E;
+    --light-yellow: #FFF4C2;
+    --light-green: #DDECE2;
+    --background: #F5F8F3;
+    --white: #FFFFFF;
+    --text: #173C2B;
+    --muted: #6D7D73;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================================
+   NAVBAR
+   DISESUAIKAN DENGAN PROFIL UNCP
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid #E8EEE9;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.045);
+    backdrop-filter: blur(12px);
+}
+
+.nav-container {
+    width: 94%;
+    max-width: 1400px;
+    min-height: 110px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+/* LOGO DAN IDENTITAS */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.brand-text h2 {
+    color: #075B3D;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.brand-text p {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* MENU NAVIGASI */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    list-style: none;
+}
+
+.nav-links ul li a {
+    position: relative;
+    display: inline-block;
+    color: #53645B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.nav-links ul li a:hover,
+.nav-links ul li a.active {
+    color: #075B3D;
+}
+
+.nav-links ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -11px;
+    width: 0;
+    height: 4px;
+    background: #F5D64E;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.nav-links ul li a:hover::after,
+.nav-links ul li a.active::after {
+    width: 100%;
+}
+
+/* MENU MOBILE */
+
+.menu-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    background: #075B3D;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LAPTOP */
+
+@media (max-width: 1200px) and (min-width: 901px) {
+
+    .nav-container {
+        width: 96%;
+        gap: 15px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand img {
+        width: 59px;
+        height: 59px;
+    }
+
+    .brand-text h2 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+    }
+
+    .nav-links ul {
+        gap: 12px;
+    }
+
+    .nav-links ul li a {
+        font-size: 11px;
+    }
+}
+
+/* TABLET DAN MOBILE */
+
+@media (max-width: 900px) {
+
+    .nav-container {
+        min-height: 85px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        padding: 16px 5% 22px;
+        background: white;
+        border-top: 1px solid #E8EEE9;
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-links.active {
+        display: block;
+    }
+
+    .nav-links ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .nav-links ul li a {
+        display: block;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .nav-links ul li a::after {
+        display: none;
+    }
+
+    .nav-links ul li a:hover,
+    .nav-links ul li a.active {
+        padding-left: 18px;
+        background: #DDECE2;
+        border-radius: 7px;
+    }
+}
+
+/* HP */
+
+@media (max-width: 600px) {
+
+    .nav-container {
+        width: 92%;
+        min-height: 76px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand img {
+        width: 49px;
+        height: 49px;
+    }
+
+    .brand-text h2 {
+        font-size: 18px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .nav-links {
+        top: 76px;
+    }
+}
+
+
+/* =========================================
+   POPUP PMB
+========================================= */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.popup-overlay.hidden {
+    display: none !important;
+}
+
+.popup-container {
+    position: relative;
+    width: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-image {
+    display: block;
+    width: auto;
+    height: auto;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    object-fit: contain;
+    border-radius: 10px;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.popup-close {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    color: var(--green);
+
+    border: 2px solid var(--green);
+    border-radius: 50%;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    z-index: 100000;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    transition: 0.25s ease;
+}
+
+.popup-close:hover {
+    background: var(--yellow);
+    transform: rotate(90deg);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    min-height: 660px;
+    padding-bottom: 110px;
+    background: var(--dark-green);
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(3, 42, 27, 0.94) 0%,
+        rgba(3, 42, 27, 0.83) 48%,
+        rgba(3, 42, 27, 0.28) 100%
+    );
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: 92%;
+    max-width: 1250px;
+
+    margin: auto;
+    padding-top: 115px;
+}
+
+.hero-content {
+    max-width: 680px;
+    color: var(--white);
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    background: rgba(245, 214, 78, 0.15);
+    border: 1px solid rgba(245, 214, 78, 0.5);
+
+    color: var(--yellow);
+
+    padding: 9px 17px;
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--yellow);
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.hero-content > p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    max-width: 580px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 23px;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--yellow);
+    color: var(--dark-green);
+    box-shadow: 0 8px 20px rgba(245, 214, 78, 0.2);
+}
+
+.btn-primary:hover {
+    background: #FFE77A;
+    transform: translateY(-4px);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--green);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   WAVE
+========================================= */
+
+.wave-yellow {
+    position: absolute;
+    bottom: 45px;
+    left: -5%;
+    width: 110%;
+    height: 100px;
+
+    background: var(--yellow);
+    border-radius: 50% 50% 0 0;
+
+    transform: rotate(-2deg);
+    z-index: 1;
+}
+
+.wave-green {
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    width: 110%;
+    height: 95px;
+
+    background: var(--background);
+    border-radius: 50% 50% 0 0;
+
+    transform: rotate(1deg);
+    z-index: 1;
+}
+
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.statistics-section {
+    width: 100%;
+    padding: 75px 5% 65px;
+    background: var(--background);
+}
+
+.statistics-heading,
+.section-heading {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.statistics-heading h2,
+.section-heading h2 {
+    color: var(--green);
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.title-line {
+    width: 65px;
+    height: 5px;
+    border-radius: 10px;
+    background: var(--yellow);
+    margin: 0 auto 18px;
+}
+
+.statistics-heading p,
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.statistics-section .statistics {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto;
+
+    background: var(--white);
+    border-radius: 15px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+
+    padding: 24px 30px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 5px 15px;
+    border-right: 1px solid #E6EDE8;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item > i {
+    font-size: 27px;
+    color: var(--green);
+}
+
+.stat-item h2 {
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.stat-item p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   FAKULTAS
+========================================= */
+
+.faculty-section {
+    padding: 75px 5% 90px;
+    background: var(--white);
+}
+
+.faculty-grid {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.faculty-card {
+    background: var(--white);
+    border: 1px solid #E7EEE9;
+    border-radius: 16px;
+
+    padding: 25px 20px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s ease;
+}
+
+.faculty-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--yellow);
+    box-shadow: 0 14px 30px rgba(7, 91, 61, 0.12);
+}
+
+.faculty-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--light-green);
+    color: var(--green);
+
+    border-radius: 14px;
+
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.faculty-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.faculty-content h3 {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.faculty-content h4 {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.faculty-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.faculty-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-top: auto;
+    transition: 0.3s ease;
+}
+
+.faculty-link:hover {
+    color: #B99B13;
+    gap: 14px;
+}
+
+
+/* =========================================
+   WHY UNCP
+========================================= */
+
+.why-uncp {
+    padding: 90px 0;
+    background: var(--background);
+}
+
+.why-container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.why-description {
+    grid-column: 1 / -1;
+    max-width: 700px;
+}
+
+.why-description h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.why-description .title-line {
+    margin: 0 0 18px;
+}
+
+.why-description p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   KEUNGGULAN
+========================================= */
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.advantage-card {
+    min-height: 180px;
+    padding: 25px 20px;
+
+    background: var(--white);
+    border-radius: 13px;
+    border: 1px solid #E7EEE9;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+
+    transition: 0.3s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--yellow);
+    box-shadow: 0 12px 25px rgba(7, 91, 61, 0.1);
+}
+
+.advantage-card i {
+    width: 45px;
+    height: 45px;
+
+    background: var(--light-green);
+    color: var(--green);
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.advantage-card h3 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.advantage-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   GAMBAR MAHASISWA
+   MENAMPILKAN GAMBAR SECARA UTUH
+========================================= */
+
+.student-image {
+    width: 100%;
+    min-height: 390px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    background: transparent;
+}
+
+.student-image::before {
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    right: 0;
+    bottom: 0;
+
+    background: var(--yellow);
+    border-radius: 22px;
+}
+
+.student-image img {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 18px;
+
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.10));
+}
+
+
+/* =========================================
+   ADMISSION
+========================================= */
+
+.admission-section {
+    padding: 85px 5%;
+
+    background: linear-gradient(
+        135deg,
+        var(--dark-green),
+        var(--green)
+    );
+
+    text-align: center;
+}
+
+.admission-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.admission-content .section-label {
+    color: var(--yellow);
+}
+
+.admission-content h2 {
+    color: var(--white);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.admission-content h2 span {
+    color: var(--yellow);
+}
+
+.admission-content p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.admission-content .btn-primary {
+    width: auto;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 55px 0 25px;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+    text-align: center;
+}
+
+.footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.footer-brand h3 {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: left;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    text-align: left;
+}
+
+.footer-content > p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.footer-description {
+    max-width: 600px;
+    margin: 15px auto !important;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+
+    border-radius: 50%;
+    font-size: 17px;
+
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--yellow);
+    color: var(--dark-green);
+    transform: translateY(-4px);
+}
+
+.disclaimer {
+    max-width: 800px;
+    margin: 25px auto !important;
+    padding: 15px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+
+    font-size: 11px !important;
+    line-height: 1.8;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+    margin-top: 30px !important;
+    font-size: 11px !important;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-container {
+        width: 94%;
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-text h2 {
+        font-size: 19px;
+    }
+
+    .brand-text p {
+        font-size: 10px;
+    }
+
+    .nav-links ul {
+        gap: 10px;
+    }
+
+    .nav-links ul li a {
+        font-size: 10px;
+    }
+
+    .faculty-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statistics-section .statistics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat-item {
+        border-right: none;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .nav-container {
+        min-height: 72px;
+    }
+
+    .brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-text h2 {
+        font-size: 16px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+        padding: 15px 5%;
+    }
+
+    .nav-links.active {
+        display: block;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .nav-links ul li {
+        width: 100%;
+    }
+
+    .nav-links ul li a {
+        display: block;
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .nav-links ul li a::after {
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 720px;
+        padding-bottom: 230px;
+    }
+
+    .hero-container {
+        padding-top: 90px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(38px, 9vw, 52px);
+        letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+        max-width: 290px;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary {
+        width: 100%;
+    }
+
+
+    /* STATISTIK */
+
+    .statistics-section {
+        padding: 55px 5%;
+    }
+
+    .statistics-heading h2,
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .statistics-heading p,
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .statistics-section .statistics {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 18px 10px;
+        gap: 15px 5px;
+    }
+
+    .stat-item {
+        justify-content: flex-start;
+        padding: 8px;
+    }
+
+    .stat-item > i {
+        font-size: 21px;
+    }
+
+    .stat-item h2 {
+        font-size: 17px;
+    }
+
+    .stat-item p {
+        font-size: 9px;
+    }
+
+
+    /* FAKULTAS */
+
+    .faculty-section {
+        padding: 55px 5%;
+    }
+
+    .faculty-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .faculty-card {
+        padding: 20px 15px;
+    }
+
+    .faculty-content h3 {
+        font-size: 19px;
+    }
+
+    .faculty-content h4 {
+        font-size: 12px;
+    }
+
+    .faculty-content p {
+        font-size: 11px;
+    }
+
+    .faculty-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+
+    /* WHY UNCP */
+
+    .why-uncp {
+        padding: 65px 0;
+    }
+
+    .why-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .why-description {
+        grid-column: auto;
+    }
+
+    .why-description h2 {
+        font-size: 27px;
+    }
+
+    .why-description p {
+        font-size: 12px;
+    }
+
+    .advantages {
+        gap: 12px;
+    }
+
+    .advantage-card {
+        min-height: 150px;
+        padding: 18px 15px;
+    }
+
+    .advantage-card h3 {
+        font-size: 12px;
+    }
+
+    .advantage-card p {
+        font-size: 11px;
+    }
+
+
+    /* GAMBAR MAHASISWA */
+
+    .student-image {
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .student-image img {
+        width: 100%;
+        height: auto;
+        max-height: 420px;
+        object-fit: contain;
+    }
+
+
+    /* ADMISSION */
+
+    .admission-section {
+        padding: 60px 6%;
+    }
+
+    .admission-content h2 {
+        font-size: 25px;
+    }
+
+    .admission-content p {
+        font-size: 12px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding: 40px 0 20px;
+    }
+
+
+    /* POPUP */
+
+    .popup-overlay {
+        padding: 20px;
+    }
+
+    .popup-container {
+        max-width: 95vw;
+    }
+
+    .popup-image {
+        max-width: 95vw;
+        max-height: 80vh;
+    }
+
+    .popup-close {
+        width: 36px;
+        height: 36px;
+        top: -12px;
+        right: -12px;
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE KECIL
+========================================= */
+
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .statistics-section .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-card {
+        padding: 22px;
+    }
+
+    .advantages {
+        grid-template-columns: 1fr;
+    }
+
+    .student-image img {
+        max-height: 350px;
+    }
+
+}
